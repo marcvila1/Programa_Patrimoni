@@ -127,6 +127,29 @@
   nav.baix button.actiu { color: var(--color-primary-teal); border-top-color: var(--color-primary-teal); }
   nav.baix .n { background: var(--color-primary-teal); color: #fff; border-radius: 10px; padding: 0 7px; font-size: 12px; margin-left: 4px; }
 
+  /* Pestanya Tasques */
+  .tcard { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--color-border); border-left: 5px solid var(--color-primary-teal);
+    padding: 10px 12px; margin-bottom: 8px; cursor: pointer; font: inherit; color: inherit; }
+  .tcard:active { background: var(--color-bg-hover); }
+  .tcard.pausa { border-left-color: #8a5a00; } .tcard.feta { border-left-color: var(--color-success-green); opacity: .8; }
+  .tcard .tt { display: flex; gap: 8px; align-items: baseline; font-weight: 600; font-size: 16px; line-height: 1.25; }
+  .tcard .num { flex: none; min-width: 24px; height: 24px; border-radius: 12px; background: var(--color-primary-teal); color: #fff; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+  .tcard .sub { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 14px; }
+  .tcard .sub .etq { margin: 0; }
+  .tornar { background: none; border: none; color: var(--color-primary-teal); font-weight: 600; padding: 8px 0; cursor: pointer; font-size: 15px; }
+  .detall h1 { font-size: 20px; }
+  .detall .codi { color: var(--color-text-secondary); font-size: 13px; }
+  .miniat img.zoom, .fotos-reg img { cursor: zoom-in; }
+  .fotos-reg { display: flex; gap: 6px; margin-top: 6px; overflow-x: auto; }
+  .fotos-reg img { width: 64px; height: 64px; object-fit: cover; flex: none; border: 1px solid var(--color-border); }
+  .coment { margin-top: 6px; padding: 6px 8px; background: var(--color-bg-page); border-left: 3px solid var(--color-accent-mint); white-space: pre-wrap; font-size: 14px; }
+  #barra-pend { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-color: #8a3b00; background: #fff3e0; }
+  #barra-pend button { min-height: 36px; padding: 4px 12px; border: 1px solid #8a3b00; background: #fff; color: #8a3b00; border-radius: 4px; cursor: pointer; font-weight: 600; }
+  .visor { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 2000; display: flex; align-items: center; justify-content: center; }
+  .visor img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .visor button { position: absolute; background: rgba(255,255,255,.15); color: #fff; border: none; width: 48px; height: 48px; border-radius: 24px; font-size: 24px; cursor: pointer; }
+  .visor .tanca { top: 12px; right: 12px; } .visor .ant { left: 8px; top: 50%; transform: translateY(-50%); } .visor .seg { right: 8px; top: 50%; transform: translateY(-50%); }
+  .visor .comp { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #fff; font-size: 14px; }
   .barra.carpeta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
   .barra.carpeta.ok { border-color: var(--color-success-green); background: #e8f5e9; }
   .barra.carpeta button { min-height: 36px; padding: 4px 12px; border: 1px solid var(--color-primary-teal); background: #fff; color: var(--color-primary-teal); border-radius: 4px; cursor: pointer; font-weight: 600; }
@@ -142,6 +165,7 @@
 </header>
 <div id="barra-carpeta" class="barra carpeta" hidden></div>
 <div id="barra" class="barra" hidden></div>
+<div id="barra-pend" class="barra" hidden><span id="pend-text"></span><button type="button" id="btn-exporta">⬇ Exporta els pendents</button></div>
 
 <main>
   <!-- Identificació -->
@@ -158,6 +182,17 @@
     </div>
     <button class="btn btn-sec" id="acc-prova" type="button">Mode prova (dades d'exemple)</button>
   </section>
+
+  <!-- Tasques: consulta (sense formulari) -->
+  <section id="vista-tasques" hidden>
+    <h1>Tasques de la colla</h1>
+    <p class="muted petit" id="resum-tasques" style="margin-bottom:10px"></p>
+    <div id="llista-tasques"></div>
+    <div id="altres-regs"></div>
+  </section>
+
+  <!-- Detall d'una tasca -->
+  <section id="vista-detall" class="detall" hidden></section>
 
   <!-- Registrar -->
   <section id="vista-reg" hidden>
@@ -208,6 +243,15 @@
         <input type="text" id="f-motiu" placeholder="p. ex. Esperant material">
         <div class="err" id="e-motiu" hidden></div>
       </label>
+      <label class="camp" id="camp-represa" hidden><span>Data de represa <span class="opc">(opc.)</span></span>
+        <input type="date" id="f-represa">
+        <div class="petit muted" style="margin-top:2px">Si la poses, la tasca es reactiva sola aquell dia i s'avisa el Responsable de brigades.</div>
+        <div class="err" id="e-represa" hidden></div>
+      </label>
+
+      <label class="camp"><span>Comentari <span class="opc">(opcional)</span></span>
+        <textarea id="f-coment" rows="4" maxlength="2000" placeholder="Què heu fet, què heu trobat, què falta…"></textarea>
+        <div class="petit muted" style="margin-top:2px">Queda lligat a aquest registre i el veurà el Responsable de brigades.</div></label>
 
       <button class="btn btn-primary" id="btn-desa" type="submit">Desa el registre</button>
       <button class="btn btn-sec" id="btn-cancela" type="button" style="margin-top:10px" hidden>Cancel·la la modificació</button>
@@ -250,31 +294,35 @@
           <input type="number" id="p-hores" inputmode="decimal" min="0.25" step="0.25" placeholder="p. ex. 7">
           <div class="err" id="e-phores" hidden></div></label>
       </div>
+      <div class="camp">
+        <label><input type="checkbox" id="p-ext" style="width:auto;min-height:0;margin-right:6px"><strong>👤 Hi ha un peticionari extern</strong></label>
+        <div class="petit muted" style="margin-top:2px">Marca-ho si la petició la fa una persona o entitat aliena al parc (veïnat, ajuntament, empresa…).</div>
+        <div id="p-ext-camps" class="card" style="margin-top:8px;margin-bottom:0" hidden>
+          <label class="camp"><span>Nom del peticionari</span>
+            <input type="text" id="p-ext-nom" autocomplete="off">
+            <div class="err" id="e-pextnom" hidden></div></label>
+          <label class="camp"><span>Correu de contacte</span>
+            <input type="text" id="p-ext-email" inputmode="email" autocomplete="off" placeholder="nom@exemple.cat">
+            <div class="err" id="e-pextemail" hidden></div></label>
+          <label class="camp" style="margin-bottom:0"><span style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="p-ext-avisa" style="width:auto;min-height:0"> Avisa'l quan es finalitzi la tasca</span>
+            <div class="petit muted" style="margin-top:2px">Quan la tasca quedi resolta, el Responsable de brigades podrà enviar-li un correu per informar-lo. Cal el correu de contacte.</div></label>
+        </div>
+      </div>
       <button class="btn btn-primary" type="submit">Desa la tasca</button>
     </form>
-  </section>
-
-  <!-- Registres i tasques entrades -->
-  <section id="vista-llista" hidden>
-    <h1>Els meus registres</h1>
-    <p class="muted petit" id="resum-llista" style="margin-bottom:8px"></p>
-    <div style="display:flex;gap:8px;margin-bottom:6px">
-      <button class="btn btn-sec btn-petit" id="btn-exporta" type="button">⬇ Exporta els pendents</button>
-    </div>
-    <p class="petit muted">El fitxer exportat s'envia al Responsable de brigades, que l'importa al programa principal (botó «📥 Importa de la colla»).</p>
     <h2 id="t-peticions" hidden>Tasques noves que has entrat</h2>
     <div id="llista-pet"></div>
-    <h2>Registres de feina</h2>
-    <div id="llista"></div>
   </section>
+
 </main>
 
 <nav class="baix" id="nav" hidden>
-  <button type="button" data-v="reg" class="actiu">＋ Registrar</button>
+  <button type="button" data-v="tasques" class="actiu">📋 Tasques <span class="n" id="n-tasques">0</span></button>
+  <button type="button" data-v="reg">＋ Registrar</button>
   <button type="button" data-v="nova">📝 Nova tasca</button>
-  <button type="button" data-v="llista">Registres <span class="n" id="n-reg">0</span></button>
 </nav>
 <div class="toast" id="toast" hidden></div>
+<div class="visor" id="visor" hidden><img id="visor-img" alt="Fotografia ampliada"><button type="button" class="ant" data-visor="-1" aria-label="Anterior">‹</button><button type="button" class="seg" data-visor="1" aria-label="Següent">›</button><button type="button" class="tanca" data-visor="0" aria-label="Tanca">×</button><div class="comp" id="visor-n"></div></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -311,7 +359,10 @@ const $ = s => document.querySelector(s);
 // Seguretat (OWASP A03): a src/href només imatges JPEG/PNG/WebP incrustades, blob:, https: o camins relatius
 const DATA_IMATGE = /^data:image\/(jpeg|png|webp|gif);base64,[a-z0-9+/=\s]+$/i;
 const imatgeSegura = u => { const t = String(u ?? '').trim(); return DATA_IMATGE.test(t) || /^(blob:|https:)/i.test(t) || (t && !/^[a-z][a-z0-9+.-]*:/i.test(t)) ? t : ''; };
-const camiSegur = c => /^manteniment_fotos\/[A-Za-z0-9._-]+$/.test(String(c || ''));
+const camiSegur = c => /^(manteniment_fotos|manteniment_documents)\/[A-Za-z0-9._-]+$/.test(String(c || ''));
+const DATA_DOC = /^data:[a-z0-9.+\/-]+;base64,[a-z0-9+/=\s]+$/i;
+const iconaDoc = n => ({ pdf: '📕', doc: '📘', docx: '📘', kml: '🗺', kmz: '🗺' }[String(n || '').split('.').pop().toLowerCase()] || '📄');
+const midaTxt = b => (b > 1048576 ? fmtNum((b / 1048576).toFixed(1)) + ' MB' : Math.max(1, Math.round((b || 0) / 1024)) + ' kB');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const avui = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const fmtData = iso => iso ? iso.slice(0, 10).split('-').reverse().join('/') : '';
@@ -467,7 +518,7 @@ function pintaCarpeta(estat) {
 // Es rellegeix manteniment.json just abans d'escriure-hi, per no trepitjar els canvis d'altres.
 // ════════════════════════════════════════════════════════════════════
 const dataURLaBlob = async d => (await fetch(d)).blob();
-const tancaPausa = (t, moment, qui) => (t.pauses || []).map((q, i, ll) => (i === ll.length - 1 && !q.fi ? { ...q, fi: moment, represa_per: qui } : q));
+const tancaPausa = (t, moment, qui) => (t.pauses || []).map((q, i, ll) => (i === ll.length - 1 && !q.fi ? { ...q, fi: moment, represa_per: qui, ...(q.data_represa && q.data_represa > avui() ? { represa_anticipada: true } : {}) } : q));
 let enviant = false;
 async function enviaCarpeta(silenciós) {
   if (!Carpeta.activa() || S.prova || enviant) return null;
@@ -494,6 +545,7 @@ async function enviaCarpeta(silenciós) {
       const t = {
         id: pre + String(n + 1).padStart(4, '0'), versio: 1, model_estats: 2, creat: p.creat || moment, modificat: moment, modificat_per: quiCol.nom,
         sollicitant: { nom: quiCol.nom, email: null, unitat: u.parc, font: 'brigada', equip: u.brigada },
+        peticionari_extern: p.peticionari_extern?.nom ? { nom: p.peticionari_extern.nom, email: p.peticionari_extern.email || null, avisar_finalitzacio: !!p.peticionari_extern.avisar_finalitzacio && !!p.peticionari_extern.email } : null,
         unitat: p.unitat, utm: p.utm?.x != null ? { x: p.utm.x, y: p.utm.y } : { x: null, y: null }, element: p.element || null, categoria: p.categoria || null, tipologia: p.tipologia || null, notificar: [],
         titol: p.titol || null, descripcio: p.descripcio, hores_estimades: p.hores_estimades ?? null, fotografies: [], certificacions_hores: [],
         estat: 'nova', data_resolucio: null,
@@ -517,7 +569,7 @@ async function enviaCarpeta(silenciós) {
         const versio_local = r.modificat || r.creat, k = ll.findIndex(x => x.id === r.id);
         const qui = { nom: r.usuari?.nom || quiCol.nom, perfil: r.usuari?.perfil || null, equip: u.brigada };
         const entrada = { id: r.id, data: r.data, hores: r.hores, persones: r.persones, resultat: r.resultat || (r.finalitzada ? 'acabada' : 'continua'),
-          motiu_pausa: r.motiu_pausa || null, per: qui, fotos: (r.fotos || []).length, creat: r.creat, modificat: r.modificat || null, versio_local,
+          motiu_pausa: r.motiu_pausa || null, data_represa: r.data_represa || null, comentari: r.comentari || null, per: qui, fotos: (r.fotos || []).length, creat: r.creat, modificat: r.modificat || null, versio_local,
           importat: moment, importat_per: quiCol.nom, directe: true, validacio: null };
         if (k >= 0) {
           if (ll[k].validacio) { resum.bloquejats++; continue; }
@@ -531,7 +583,7 @@ async function enviaCarpeta(silenciós) {
           if (nou.estat === 'en_pausa') nou.pauses = tancaPausa(nou, moment, qui);
           nou.estat = 'pendent_verificacio'; nou.feina_acabada = { data: r.data, per: qui };
         } else if (entrada.resultat === 'pausa' && nou.estat === 'assignada') {
-          nou.estat = 'en_pausa'; nou.pauses = [...(nou.pauses || []), { inici: r.data, per: qui, motiu: entrada.motiu_pausa, fi: null }];
+          nou.estat = 'en_pausa'; nou.pauses = [...(nou.pauses || []), { inici: r.data, per: qui, motiu: entrada.motiu_pausa, data_represa: entrada.data_represa, fi: null }];
         } else if (entrada.resultat === 'continua' && nou.estat === 'en_pausa') {
           nou.pauses = tancaPausa(nou, moment, qui); nou.estat = 'assignada';
         }
@@ -678,7 +730,7 @@ async function entra(u) {
   else avis('', '');
   preparaNova();
   await refresca();
-  vista('reg');
+  vista('tasques');
 }
 
 async function carregaTasques() {
@@ -722,7 +774,7 @@ async function refresca() {
   }
   S.registres = regs.sort((a, b) => (b.data + b.creat).localeCompare(a.data + a.creat));
   S.peticions = pets.sort((a, b) => b.creat.localeCompare(a.creat));
-  $('#n-reg').textContent = S.registres.length + S.peticions.filter(p => p.sync === 'pendent').length;
+  $('#n-tasques').textContent = S.tasques.length;
   pintaSelectTasques(); pintaLlista();
 }
 
@@ -744,10 +796,10 @@ function titol(t) {
 }
 /** Posició de la tasca a l'ordre fixat pel Responsable de brigades (ordre_colles.json), o null. */
 const posicioOrdre = t => { const o = S.ordre?.[S.usuari?.parc]?.[S.usuari?.brigada]?.ordre || []; const i = o.indexOf(t.id); return i < 0 ? null : i; };
-function tasquesObertes() {
-  const f = acabades();
+/** Totes les tasques de la colla en l'ordre del Pla de treball, numerades (el número és el mateix a Tasques i a + Registrar). */
+function tasquesOrdenades() {
   // Primer, les tasques en l'ordre que ha fixat el Responsable de brigades; després, les que encara no s'han ordenat
-  const l = S.tasques.filter(t => !f.has(t.id)).sort((a, b) => {
+  const l = S.tasques.slice().sort((a, b) => {
     const pa = posicioOrdre(a), pb = posicioOrdre(b);
     if (pa != null || pb != null) return pa == null ? 1 : pb == null ? -1 : pa - pb;
     return (esMeva(b) - esMeva(a)) || (a.gestio?.data_limit || '9999').localeCompare(b.gestio?.data_limit || '9999')
@@ -756,8 +808,9 @@ function tasquesObertes() {
   l.forEach((t, i) => { t._num = i + 1; });
   return l;
 }
+function tasquesObertes() { const f = acabades(); return tasquesOrdenades().filter(t => !f.has(t.id)); }
 function textVenc(t) {
-  const dl = t.gestio?.data_limit; if (!dl) return '';
+  const dl = t.gestio?.data_limit; if (!dl) return '<span class="venc">Sense data límit</span>';
   const n = dies(dl);
   if (n < 0) return `<span class="venc passat">⚠ Vençuda fa ${-n} ${-n === 1 ? 'dia' : 'dies'} (${fmtData(dl)})</span>`;
   if (n === 0) return `<span class="venc avis">⏰ Venç avui</span>`;
@@ -794,7 +847,7 @@ function pintaFitxa() {
     ${esMeva(t) ? '<span class="etq etq-tu">👤 Assignada a tu</span>' : personesDe(t.gestio).length ? `<span class="etq etq-tu">👤 ${esc(personesDe(t.gestio).join(', '))}</span>` : ''}
     ${t.periodica ? '<span class="etq" style="background:#e0f2f0">🔁 Periòdica</span>' : ''}
     <p>${esc(t.descripcio || '')}</p>
-    ${pausa ? `<p class="petit pausat">Pausa${pausa.inici ? ' des del ' + fmtData(pausa.inici) : ''}${pausa.motiu ? ': ' + esc(pausa.motiu) : ''}</p>` : ''}
+    ${pausa ? `<p class="petit pausat">Pausa${pausa.inici ? ' des del ' + fmtData(pausa.inici) : ''}${pausa.motiu ? ': ' + esc(pausa.motiu) : ''}${pausa.data_represa ? ` · es reactivarà sola el ${fmtData(pausa.data_represa)}` : ''}</p>` : ''}
     <p>${textVenc(t)}</p>
     ${t.gestio?.observacions ? `<p class="petit muted">Observacions: ${esc(t.gestio.observacions)}</p>` : ''}
     ${prev.length ? `<p class="petit muted">Ja has registrat ${fmtNum(h)} h en ${prev.length} ${prev.length === 1 ? 'registre' : 'registres'}.</p>` : ''}
@@ -852,6 +905,7 @@ function pintaRes() {
   $('#res-pausa').textContent = enPausa ? '⏸ Segueix en pausa' : '⏸ En pausa';
   document.querySelectorAll('.tres button').forEach(b => b.setAttribute('aria-pressed', b.dataset.res === S.res ? 'true' : 'false'));
   $('#camp-motiu').hidden = S.res !== 'pausa';
+  $('#camp-represa').hidden = S.res !== 'pausa' || enPausa;
   $('#ajuda-res').textContent = {
     acabada: 'Passarà a «Pendent de verificar»: el Responsable de brigades la revisarà.',
     continua: enPausa ? 'La tasca torna a «Assignada» i continueu treballant-hi.' : 'La tasca continua oberta.',
@@ -875,12 +929,14 @@ function valida() {
   error('res', null, S.res === null ? 'Indica com queda la tasca.' : ''); ok = ok && S.res !== null;
   const mOk = S.res !== 'pausa' || t?.estat === 'en_pausa' || $('#f-motiu').value.trim().length >= 3;
   error('motiu', $('#f-motiu'), mOk ? '' : 'Explica per què s\'atura la feina.'); ok = ok && mOk;
+  const rd = $('#f-represa').value, rOk = S.res !== 'pausa' || !rd || rd > avui();
+  error('represa', $('#f-represa'), rOk ? '' : 'Ha de ser una data posterior a avui.'); ok = ok && rOk;
   return ok;
 }
 function netejaForm() {
-  $('#f-tasca').value = ''; $('#f-hores').value = ''; $('#f-pers').value = ''; $('#f-motiu').value = ''; S.fotos = []; S.res = null;
+  $('#f-tasca').value = ''; $('#f-hores').value = ''; $('#f-pers').value = ''; $('#f-motiu').value = ''; $('#f-represa').value = ''; $('#f-coment').value = ''; S.fotos = []; S.res = null;
   pintaPrevi(); pintaFitxa();
-  ['tasca', 'data', 'hores', 'pers', 'res', 'motiu'].forEach(k => error(k, $('#f-' + k) || null, ''));
+  ['tasca', 'data', 'hores', 'pers', 'res', 'motiu', 'represa'].forEach(k => error(k, $('#f-' + k) || null, ''));
 }
 
 async function desa(ev) {
@@ -888,19 +944,19 @@ async function desa(ev) {
   if (!valida()) { const p = document.querySelector('.invalid, .err:not([hidden])'); p?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   const t = tascaSel(), now = new Date().toISOString();
   const dades = { tasca: t.id, tasca_titol: titol(t), data: $('#f-data').value, hores: $('#f-hores').value.trim() === '' ? null : parseFloat($('#f-hores').value.replace(',', '.')),
-    persones: $('#f-pers').value.trim() === '' ? null : Number($('#f-pers').value), resultat: S.res, finalitzada: S.res === 'acabada', motiu_pausa: S.res === 'pausa' ? $('#f-motiu').value.trim() || null : null,
-    estat_tasca: t.estat, estat_proposat: estatProposat(S.res, t), fotos: S.fotos.slice() };
+    persones: $('#f-pers').value.trim() === '' ? null : Number($('#f-pers').value), resultat: S.res, finalitzada: S.res === 'acabada', motiu_pausa: S.res === 'pausa' ? $('#f-motiu').value.trim() || null : null, data_represa: S.res === 'pausa' && t.estat !== 'en_pausa' ? $('#f-represa').value || null : null,
+    estat_tasca: t.estat, estat_proposat: estatProposat(S.res, t), fotos: S.fotos.slice(), comentari: $('#f-coment').value.trim() || null };
   if (S.edit) {
     const ant = (await Magatzem.all()).find(x => x.id === S.edit);
     if (!ant || ant.validacio) {
       toast('Aquest registre ja ha estat validat pel responsable i només el pot modificar ell.');
-      sortEdicio(); await refresca(); vista('llista'); return;
+      sortEdicio(); await refresca(); tornaDetall(); return;
     }
-    const canvis = ['tasca', 'data', 'hores', 'persones', 'resultat', 'motiu_pausa'].filter(k => ant[k] !== dades[k]).map(k => ({ camp: k, abans: ant[k] ?? null, despres: dades[k] ?? null }));
+    const canvis = ['tasca', 'data', 'hores', 'persones', 'resultat', 'motiu_pausa', 'data_represa', 'comentari'].filter(k => ant[k] !== dades[k]).map(k => ({ camp: k, abans: ant[k] ?? null, despres: dades[k] ?? null }));
     if (JSON.stringify(ant.fotos || []) !== JSON.stringify(dades.fotos)) canvis.push({ camp: 'fotos', abans: (ant.fotos || []).length, despres: dades.fotos.length });
-    if (!canvis.length) { toast('No hi ha cap canvi.'); sortEdicio(); await refresca(); vista('llista'); return; }
+    if (!canvis.length) { toast('No hi ha cap canvi.'); sortEdicio(); await refresca(); tornaDetall(); return; }
     await Magatzem.put({ ...ant, ...dades, modificat: now, sync: 'pendent', historial: [...(ant.historial || []), { data: now, usuari: ant.usuari?.nom || '', canvis }] });
-    sortEdicio(); await refresca(); toast('Canvis desats.'); vista('llista');
+    sortEdicio(); await refresca(); toast('Canvis desats.'); tornaDetall();
     if (Carpeta.activa()) await enviaCarpeta(true);
     return;
   }
@@ -951,7 +1007,7 @@ function iniciaEdicio(id) {
   if (!S.tasques.some(t => t.id === r.tasca)) { toast('La tasca ja no està assignada al teva colla: no es pot modificar.'); return; }
   S.edit = id; pintaSelectTasques();
   $('#f-tasca').value = r.tasca; $('#f-data').value = r.data; $('#f-hores').value = r.hores ?? ''; $('#f-pers').value = r.persones ?? '';
-  S.fotos = (r.fotos || []).slice(); S.res = r.resultat || (r.finalitzada ? 'acabada' : 'continua'); $('#f-motiu').value = r.motiu_pausa || '';
+  S.fotos = (r.fotos || []).slice(); S.res = r.resultat || (r.finalitzada ? 'acabada' : 'continua'); $('#f-motiu').value = r.motiu_pausa || ''; $('#f-represa').value = r.data_represa || ''; $('#f-coment').value = r.comentari || '';
   ['tasca', 'data', 'hores', 'pers', 'res', 'motiu'].forEach(k => error(k, $('#f-' + k) || null, ''));
   pintaPrevi(); pintaFitxa();
   $('#t-reg').textContent = 'Modifica el registre'; $('#p-reg').hidden = true;
@@ -1053,8 +1109,9 @@ function gps() {
 function netejaPet() {
   $('#p-titol').value = ''; $('#p-desc').value = ''; $('#p-tip').value = ''; $('#p-cat').value = ''; $('#p-elem').value = ''; $('#p-hores').value = '';
   S.pet.fotos = []; $('#p-previ').innerHTML = ''; treuUbicacio();
-  ['ptitol', 'pdesc', 'phores'].forEach(k => error(k, null, ''));
-  ['#p-titol', '#p-desc', '#p-hores'].forEach(s => $(s).classList.remove('invalid'));
+  $('#p-ext').checked = false; $('#p-ext-camps').hidden = true; $('#p-ext-nom').value = ''; $('#p-ext-email').value = ''; $('#p-ext-avisa').checked = false;
+  ['ptitol', 'pdesc', 'phores', 'pextnom', 'pextemail'].forEach(k => error(k, null, ''));
+  ['#p-titol', '#p-desc', '#p-hores', '#p-ext-nom', '#p-ext-email'].forEach(s => $(s).classList.remove('invalid'));
 }
 async function desaPeticio(ev) {
   ev.preventDefault();
@@ -1064,10 +1121,17 @@ async function desaPeticio(ev) {
   const tOk = tit.length >= 3 && tit.length <= TITOL_MAX; error('ptitol', $('#p-titol'), tOk ? '' : tit.length > TITOL_MAX ? `Màxim ${TITOL_MAX} caràcters.` : 'Escriu un títol curt.'); ok = ok && tOk;
   error('pdesc', $('#p-desc'), desc.length >= 5 ? '' : 'Descriu la tasca.'); ok = ok && desc.length >= 5;
   const hOk = h == null || (h > 0 && h <= 10000); error('phores', $('#p-hores'), hOk ? '' : 'Ha de ser més gran que 0, o deixa-ho en blanc.'); ok = ok && hOk;
+  const esExt = $('#p-ext').checked, extNom = $('#p-ext-nom').value.trim().replace(/\s+/g, ' '), extEmail = $('#p-ext-email').value.trim(), extAvisa = esExt && $('#p-ext-avisa').checked;
+  const mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(extEmail);
+  error('pextnom', $('#p-ext-nom'), !esExt || extNom.length >= 3 ? '' : 'Escriu el nom del peticionari.'); ok = ok && (!esExt || extNom.length >= 3);
+  const eMsg = !esExt ? '' : extEmail && !mailOk ? 'Correu electrònic no vàlid.' : extAvisa && !extEmail ? 'Per avisar-lo cal el seu correu.' : '';
+  error('pextemail', $('#p-ext-email'), eMsg); ok = ok && !eMsg;
+  if (!esExt) { $('#p-ext-nom').classList.remove('invalid'); $('#p-ext-email').classList.remove('invalid'); }
   if (!ok) { document.querySelector('#form-pet .invalid')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   const p = {
     id: nouId('PET-'), unitat: $('#p-parc').value, titol: tit, descripcio: desc, tipologia: $('#p-tip').value || null, categoria: CATEGORIES.some(c => c[0] === $('#p-cat').value) ? $('#p-cat').value : null, utm: S.pet.utm ? { ...S.pet.utm } : null,
     element: $('#p-elem').value || null, hores_estimades: h, fotos: S.pet.fotos.slice(),
+    peticionari_extern: esExt ? { nom: extNom, email: extEmail || null, avisar_finalitzacio: extAvisa } : null,
     sollicitant: { nom: S.usuari.nom || '', perfil: S.usuari.perfil || null, brigada: S.usuari.brigada, nom_brigada: S.usuari.nomBrigada || null, unitat: S.usuari.parc, font: S.prova ? 'prova' : 'brigada' },
     creat: new Date().toISOString(), sync: 'pendent',
   };
@@ -1088,32 +1152,123 @@ const textRes = r => {
   return res === 'acabada' ? '<span class="ok">✔ Feina acabada</span>' : res === 'pausa' ? `<span class="pausat">⏸ En pausa${r.motiu_pausa ? ': ' + esc(r.motiu_pausa) : ''}</span>` : `<span class="nofin">${r.estat_proposat === 'assignada' ? '▶ Represa' : '○ Continua'}</span>`;
 };
 const NOM_ESTAT = { nova: 'Nova', acceptada: 'Acceptada', assignada: 'Assignada', en_pausa: 'En pausa', pendent_verificacio: 'Pendent de verificar', resolta: 'Resolta', descartada: 'Descartada' };
-function pintaLlista() {
-  const l = S.registres, pets = S.peticions, box = $('#llista');
-  const pend = l.filter(r => r.sync === 'pendent').length + pets.filter(p => p.sync === 'pendent').length;
-  $('#btn-exporta').textContent = Carpeta.activa() ? '📤 Envia els pendents a la carpeta' : '⬇ Exporta els pendents';
-  $('#resum-llista').textContent = `${l.length} ${l.length === 1 ? 'registre' : 'registres'} · ${pets.length} ${pets.length === 1 ? 'tasca nova' : 'tasques noves'} · ${pend} pendents d'enviar`
-    + (Magatzem.persistent() ? '' : ' · ⚠ no es poden desar en aquest navegador (es perdran en tancar-lo)');
+/** Registres d'una tasca: els d'aquest mòbil (complets) i els de la resta de la colla que ja són al programa principal. */
+function registresDe(t) {
+  const locals = S.registres.filter(r => r.tasca === t.id), ids = new Set(locals.map(r => r.id));
+  const altres = (t.registres_brigada || []).filter(r => !ids.has(r.id)).map(r => ({ ...r, remot: true, fotos: [], nfotos: r.fotos || 0, usuari: { nom: r.per?.nom || '' } }));
+  return [...locals, ...altres].sort((a, b) => (b.data + (b.creat || '')).localeCompare(a.data + (a.creat || '')));
+}
+function htmlRegistre(r, ambTasca) {
+  const nf = r.remot ? r.nfotos : (r.fotos || []).length;
+  return `<div class="reg sol">
+    ${ambTasca ? `<div class="t">${esc(r.tasca_titol || r.tasca)}</div>` : ''}
+    <div class="meta"><b>${fmtData(r.data)}</b>${r.usuari?.nom ? ' · ' + esc(r.usuari.nom) : ''}${r.hores != null ? ` · ${fmtNum(r.hores)} h` : ''}${r.persones != null ? ` · ${r.persones} ${r.persones === 1 ? 'persona' : 'persones'}` : ''}${nf ? ` · 📷 ${nf}` : ''}</div>
+    <div style="margin-top:4px">${textRes(r)} ${r.remot ? '<span class="enviat">al programa</span>' : htmlSync(r)}${r.modificat && !r.remot ? '<span class="pend" style="background:#eee;color:#444">modificat</span>' : ''}</div>
+    ${r.comentari ? `<div class="coment">${esc(r.comentari)}</div>` : ''}
+    ${!r.remot && r.fotos?.length ? `<div class="fotos-reg">${r.fotos.map(f => `<img src="${esc(imatgeSegura(f))}" alt="Foto del registre" data-zoom>`).join('')}</div>` : ''}
+    ${r.validacio ? `<div class="petit" style="margin-top:4px;color:#00564d;font-weight:600">🔒 Validat el ${fmtData(r.validacio.data)}${r.validacio.per ? ' per ' + esc(r.validacio.per?.nom || r.validacio.per) : ''}</div>` : ''}
+    ${!r.remot && accionsReg(r) ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${accionsReg(r)}</div>` : ''}
+  </div>`;
+}
+function pintaTasques() {
+  const l = tasquesOrdenades(), f = acabades();
+  $('#resum-tasques').textContent = l.length ? `${l.length} ${l.length === 1 ? 'tasca' : 'tasques'} en l'ordre del pla de treball. Toca'n una per veure'n el detall.` : '';
+  $('#llista-tasques').innerHTML = l.length ? l.map(t => {
+    const regs = registresDe(t), h = regs.reduce((a, r) => a + (+r.hores || 0), 0), feta = f.has(t.id);
+    return `<button type="button" class="tcard${t.estat === 'en_pausa' ? ' pausa' : ''}${feta ? ' feta' : ''}" data-det="${esc(t.id)}">
+      <span class="tt"><span class="num">${t._num}</span><span>${esc(titol(t))}</span></span>
+      <span class="sub"><span class="etq prio-${esc(t.gestio?.prioritat || 'cap')}">${esc(nomPrio(t.gestio?.prioritat))}</span>${textVenc(t)}</span>
+      <span class="sub">${t.estat === 'en_pausa' ? '<span class="etq etq-pausa">⏸ En pausa</span>' : ''}${esMeva(t) ? '<span class="etq etq-tu">👤 Tu</span>' : ''}${feta ? '<span class="ok">✔ Feina acabada (pendent de verificar)</span>' : ''}${regs.length ? `<span class="petit muted">${regs.length} ${regs.length === 1 ? 'registre' : 'registres'} · ${fmtNum(h)} h</span>` : ''}</span>
+    </button>`; }).join('') : '<div class="card muted">La colla no té cap tasca assignada ara mateix.</div>';
+  // Registres d'aquest mòbil de tasques que ja no són de la colla (resoltes, reassignades…)
+  const ids = new Set(S.tasques.map(t => t.id)), orfes = S.registres.filter(r => !ids.has(r.tasca));
+  $('#altres-regs').innerHTML = orfes.length ? `<details style="margin-top:14px"><summary class="petit muted" style="cursor:pointer">Registres de tasques que ja no teniu assignades (${orfes.length})</summary>${orfes.map(r => htmlRegistre(r, true)).join('')}</details>` : '';
+}
+function pintaDetall(id) {
+  const t = S.tasques.find(x => x.id === id), box = $('#vista-detall');
+  if (S.mapaDet) { S.mapaDet.remove(); S.mapaDet = null; }
+  if (!t) { box.innerHTML = '<button type="button" class="tornar" data-torna>← Tasques</button><div class="card muted">Aquesta tasca ja no és de la colla.</div>'; return; }
+  const ll = t.utm?.x != null ? UTM.aLatLon(t.utm.x, t.utm.y) : null, regs = registresDe(t), pausa = t.estat === 'en_pausa' ? (t.pauses || []).at(-1) : null;
+  const fotos = (t.fotografies || []).map(f => imatgeSegura(f.dades) || (f.fitxer && camiSegur(f.fitxer) ? (Carpeta.activa() ? 'carpeta:' + f.fitxer : DADES_URL + f.fitxer) : '')).filter(Boolean);
+  const h = regs.reduce((a, r) => a + (+r.hores || 0), 0);
+  box.innerHTML = `<button type="button" class="tornar" data-torna>← Tasques</button>
+    <h1>${t._num ? t._num + '. ' : ''}${esc(titol(t))}</h1><div class="codi">${esc(t.id)}${t.periodica ? ' · 🔁 periòdica' : ''}</div>
+    <div class="card tasca${t.estat === 'en_pausa' ? ' pausa' : ''}" style="margin-top:10px">
+      <span class="etq prio-${esc(t.gestio?.prioritat || 'cap')}">${esc(nomPrio(t.gestio?.prioritat))}</span>
+      ${t.estat === 'en_pausa' ? '<span class="etq etq-pausa">⏸ En pausa</span>' : ''}
+      ${esMeva(t) ? '<span class="etq etq-tu">👤 Assignada a tu</span>' : personesDe(t.gestio).length ? `<span class="etq etq-tu">👤 ${esc(personesDe(t.gestio).join(', '))}</span>` : ''}
+      <p>${textVenc(t)}</p>
+      ${pausa ? `<p class="petit pausat">Pausa${pausa.inici ? ' des del ' + fmtData(pausa.inici) : ''}${pausa.motiu ? ': ' + esc(pausa.motiu) : ''}${pausa.data_represa ? ` · es reactivarà sola el ${fmtData(pausa.data_represa)}` : ''}</p>` : ''}
+      <p style="white-space:pre-wrap">${esc(t.descripcio || '')}</p>
+      ${t.gestio?.observacions ? `<p class="petit muted">Observacions: ${esc(t.gestio.observacions)}</p>` : ''}
+      ${t.hores_estimades != null ? `<p class="petit muted">Hores estimades: ${fmtNum(t.hores_estimades)} h</p>` : ''}
+    </div>
+    <button type="button" class="btn btn-primary" data-registra="${esc(t.id)}">＋ Afegeix foto o entra hores</button>
+    <h2>Fotos de la petició</h2>
+    ${fotos.length ? `<div class="miniat">${fotos.map(x => x.startsWith('carpeta:') ? `<img data-fitxer="${esc(x.slice(8))}" class="zoom" data-zoom alt="Foto de la petició">` : `<img src="${esc(x)}" class="zoom" data-zoom alt="Foto de la petició" loading="lazy" onerror="this.remove()">`).join('')}</div>` : '<p class="petit muted">Sense fotos.</p>'}
+    <h2>Documents</h2>
+    ${(t.documents || []).length ? `<div>${t.documents.map((d, i) => `<button type="button" class="btn btn-sec" style="text-align:left;margin-bottom:6px" data-doc="${i}">${iconaDoc(d.nom)} ${esc(d.nom || 'Document')} <span class="petit muted">· ${midaTxt(d.mida)}${d.nota ? ' · ' + esc(d.nota) : ''}</span></button>`).join('')}</div>
+      <p class="petit muted">Els KML/KMZ s'obren amb Google Earth o una app de mapes.</p>` : '<p class="petit muted">Sense documents.</p>'}
+    <h2>Ubicació</h2>
+    ${ll ? `<div style="display:flex;gap:8px"><button type="button" class="btn btn-sec btn-petit" id="btn-mapa-det">🗺 Mapa</button>
+      <a class="btn btn-sec btn-petit" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0].toFixed(6)},${ll[1].toFixed(6)}">Com arribar-hi</a></div>
+      <div id="mapa-det" style="height:240px;margin-top:8px;border:1px solid var(--color-border)" hidden></div>` : '<p class="petit muted">Sense ubicació.</p>'}
+    <h2>Registres anteriors${regs.length ? ` <span class="petit muted">(${regs.length} · ${fmtNum(h)} h)</span>` : ''}</h2>
+    ${regs.length ? regs.map(r => htmlRegistre(r, false)).join('') : '<div class="card muted">Encara no hi ha cap registre d\'aquesta tasca.</div>'}`;
+  if (Carpeta.activa()) fotosCarpeta(box);
+  if (ll) $('#btn-mapa-det').onclick = () => {
+    const m = $('#mapa-det'); if (!m.hidden) { m.hidden = true; if (S.mapaDet) { S.mapaDet.remove(); S.mapaDet = null; } return; }
+    if (typeof L === 'undefined') { m.outerHTML = '<p class="petit muted">No es pot carregar el mapa sense connexió.</p>'; return; }
+    m.hidden = false; S.mapaDet = L.map('mapa-det').setView(ll, 16);
+    L.tileLayer('https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/topografic/MON3857NW/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© ICGC' }).addTo(S.mapaDet);
+    L.circleMarker(ll, { radius: 9, color: '#fff', weight: 2, fillColor: '#d32f2f', fillOpacity: 1 }).addTo(S.mapaDet);
+  };
+}
+/** Obre o descarrega un document de la tasca: incrustat, de la carpeta connectada o de les dades publicades. */
+async function obreDoc(d) {
+  if (!d) return;
+  let url = DATA_DOC.test(String(d.dades || '')) ? d.dades : null, temporal = false;
+  if (!url && d.fitxer && camiSegur(d.fitxer)) {
+    if (Carpeta.activa()) { const b = await Carpeta.llegeixBlob(d.fitxer); if (b) { url = URL.createObjectURL(b); temporal = true; } }
+    else url = DADES_URL + d.fitxer;
+  }
+  if (!url) { toast('No s\'ha pogut obrir el document.'); return; }
+  const a = document.createElement('a'); a.href = url; a.rel = 'noopener'; a.target = '_blank';
+  a.download = String(d.nom || 'document').replace(/[^\w.\-À-ÿ ]/g, '_');
+  document.body.appendChild(a); a.click(); a.remove();
+  if (temporal) setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function obreDetall(id) { vista('detall'); S.det = id; pintaDetall(id); }
+function tornaDetall() { if (S.det && S.tasques.some(t => t.id === S.det)) obreDetall(S.det); else vista('tasques'); }
+/** Des del detall: obre + Registrar amb la tasca ja triada. */
+function registraTasca(id) {
+  if (S.edit) sortEdicio();
+  vista('reg'); S.det = id;
+  if (![...$('#f-tasca').options].some(o => o.value === id)) { toast('Ja hi heu registrat «Feina acabada». Si cal, modifica aquell registre.'); return; }
+  $('#f-tasca').value = id; error('tasca', $('#f-tasca'), ''); pintaFitxa();
+}
+function pintaPeticions() {
+  const pets = S.peticions;
   $('#t-peticions').hidden = !pets.length;
   $('#llista-pet').innerHTML = pets.map(p => `<div class="reg sol">
       <div class="t">${esc(p.titol || (p.descripcio.length > 80 ? p.descripcio.slice(0, 79) + '…' : p.descripcio))}</div>
-      <div class="meta">${esc(p.unitat)} · ${fmtData(p.creat)}${p.categoria ? ' · ' + esc(CATEGORIES.find(c => c[0] === p.categoria)?.[1] || p.categoria) : ''}${p.tipologia ? ' · ' + esc(S.tipologies[p.tipologia] || p.tipologia) : ''}${p.utm ? ' · 📍' : ''}${p.fotos?.length ? ` · 📷 ${p.fotos.length}` : ''}</div>
+      <div class="meta">${esc(p.unitat)} · ${fmtData(p.creat)}${p.categoria ? ' · ' + esc(CATEGORIES.find(c => c[0] === p.categoria)?.[1] || p.categoria) : ''}${p.tipologia ? ' · ' + esc(S.tipologies[p.tipologia] || p.tipologia) : ''}${p.utm ? ' · 📍' : ''}${p.fotos?.length ? ` · 📷 ${p.fotos.length}` : ''}${p.peticionari_extern ? ` · 👤 ${esc(p.peticionari_extern.nom)}${p.peticionari_extern.avisar_finalitzacio ? ' (se l\'avisarà)' : ''}` : ''}</div>
       <div style="margin-top:4px">${htmlSync(p)}${p.tasca ? ` <span class="petit">→ ${esc(p.tasca)} · ${esc(NOM_ESTAT[p.estat_tasca] || p.estat_tasca || '')}</span>` : ''}</div>
       ${p.sync === 'pendent' ? `<div style="margin-top:8px"><button type="button" class="btn btn-fant btn-petit" data-delpet="${esc(p.id)}">Esborra</button></div>` : ''}
     </div>`).join('');
-  if (!l.length) { box.innerHTML = '<div class="card muted">Encara no has registrat cap feina.</div>'; return; }
-  const perDia = {}; l.forEach(r => (perDia[r.data] ||= []).push(r));
-  box.innerHTML = Object.keys(perDia).sort().reverse().map(d => {
-    const rs = perDia[d], h = rs.reduce((s, r) => s + (+r.hores || 0), 0);
-    return `<div class="dia"><span>${d === avui() ? 'Avui · ' : ''}${fmtData(d)}</span><span class="petit">${rs.length} ${rs.length === 1 ? 'tasca' : 'tasques'} · ${fmtNum(h)} h</span></div>` +
-      rs.map(r => `<div class="reg">
-        <div class="t">${esc(r.tasca_titol)}</div>
-        <div class="meta">${esc(r.tasca)}${r.hores != null ? ` · ${fmtNum(r.hores)} h` : ''}${r.persones != null ? ` · ${r.persones} ${r.persones === 1 ? 'persona' : 'persones'}` : ''}${r.fotos?.length ? ` · 📷 ${r.fotos.length}` : ''}</div>
-        <div style="margin-top:4px">${textRes(r)} ${htmlSync(r)}${r.modificat ? '<span class="pend" style="background:#eee;color:#444">modificat</span>' : ''}</div>
-        ${r.validacio ? `<div class="petit" style="margin-top:4px;color:#00564d;font-weight:600">🔒 Validat el ${fmtData(r.validacio.data)}${r.validacio.per ? ' per ' + esc(r.validacio.per?.nom || r.validacio.per) : ''} · només el pot modificar el responsable</div>` : ''}
-        ${accionsReg(r) ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${accionsReg(r)}</div>` : ''}
-        </div>`).join('');
-  }).join('');
+}
+/** Avís a dalt de tot quan hi ha registres o tasques noves pendents d'enviar. */
+function pintaPendents() {
+  const nr = S.registres.filter(r => r.sync === 'pendent').length, np = S.peticions.filter(p => p.sync === 'pendent').length, b = $('#barra-pend');
+  b.dataset.n = String(nr + np);
+  $('#pend-text').textContent = (nr + np ? `📤 Pendent d'enviar: ${[nr && `${nr} ${nr === 1 ? 'registre' : 'registres'}`, np && `${np} ${np === 1 ? 'tasca nova' : 'tasques noves'}`].filter(Boolean).join(' i ')}.` : '')
+    + (Magatzem.persistent() ? '' : ' ⚠ Aquest navegador no els pot desar: es perdran en tancar-lo.');
+  $('#btn-exporta').textContent = Carpeta.activa() ? 'Envia ara' : '⬇ Exporta';
+  b.hidden = !S.usuari || !$('#vista-acces').hidden || !(nr + np);
+}
+function pintaLlista() {
+  pintaTasques(); pintaPeticions(); pintaPendents();
+  if (!$('#vista-detall').hidden && S.det && !S.mapaDet) pintaDetall(S.det);
 }
 
 /** Fitxer per al programa principal (Gestió de brigades › «📥 Importa de la colla»). */
@@ -1138,13 +1293,33 @@ async function exporta() {
 // VISTES I EVENTS
 // ════════════════════════════════════════════════════════════════════
 function vista(v) {
-  ['acces', 'reg', 'nova', 'llista'].forEach(k => $('#vista-' + k).hidden = k !== v);
-  document.querySelectorAll('nav.baix button').forEach(b => b.classList.toggle('actiu', b.dataset.v === v));
+  if (v !== 'detall' && S.mapaDet) { S.mapaDet.remove(); S.mapaDet = null; }
+  if (v !== 'detall') S.det = v === 'reg' ? S.det : null;
+  ['acces', 'tasques', 'detall', 'reg', 'nova'].forEach(k => $('#vista-' + k).hidden = k !== v);
+  document.querySelectorAll('nav.baix button').forEach(b => b.classList.toggle('actiu', b.dataset.v === (v === 'detall' ? 'tasques' : v)));
+  $('#barra-pend').hidden = v === 'acces' || !+($('#barra-pend').dataset.n || 0);
   window.scrollTo(0, 0);
   if (v === 'nova') obreNova();
 }
 
-document.querySelectorAll('nav.baix button').forEach(b => b.onclick = () => vista(b.dataset.v));
+document.querySelectorAll('nav.baix button').forEach(b => b.onclick = () => { if (b.dataset.v === 'reg' && !S.edit) S.det = null; vista(b.dataset.v); });
+// Visor de fotos a pantalla completa (fotos de la petició i dels registres)
+const visor = { ll: [], i: 0 };
+function obreVisor(img) {
+  const grup = img.closest('.miniat, .fotos-reg'); visor.ll = grup ? [...grup.querySelectorAll('img')].map(x => x.src).filter(Boolean) : [img.src];
+  visor.i = Math.max(0, visor.ll.indexOf(img.src)); mostraVisor(); $('#visor').hidden = false;
+}
+function mostraVisor() {
+  $('#visor-img').src = visor.ll[visor.i] || ''; $('#visor-n').textContent = visor.ll.length > 1 ? `${visor.i + 1} / ${visor.ll.length}` : '';
+  document.querySelectorAll('#visor .ant, #visor .seg').forEach(b => { b.hidden = visor.ll.length < 2; });
+}
+$('#visor').onclick = e => {
+  const d = e.target.closest('[data-visor]')?.dataset.visor;
+  if (d === undefined && e.target.id === 'visor-img') return;
+  if (d === '1' || d === '-1') { visor.i = (visor.i + +d + visor.ll.length) % visor.ll.length; mostraVisor(); return; }
+  $('#visor').hidden = true;
+};
+document.addEventListener('keydown', e => { if (!$('#visor').hidden && e.key === 'Escape') $('#visor').hidden = true; });
 $('#f-tasca').onchange = () => { error('tasca', $('#f-tasca'), ''); pintaFitxa(); };
 $('#form').addEventListener('submit', desa);
 $('#btn-foto').onclick = () => $('#f-fotos').click();
@@ -1154,7 +1329,12 @@ $('#f-fotos').onchange = async e => {
 };
 $('#f-previ').onclick = e => { const b = e.target.closest('button[data-i]'); if (b) { S.fotos.splice(+b.dataset.i, 1); pintaPrevi(); } };
 document.querySelectorAll('.tres button').forEach(b => b.onclick = () => { S.res = b.dataset.res; error('res', null, ''); pintaRes(); });
-$('#llista').onclick = async e => {
+document.querySelector('main').onclick = async e => {
+  const dt = e.target.closest('[data-det]'); if (dt) return obreDetall(dt.dataset.det);
+  if (e.target.closest('[data-torna]')) return vista('tasques');
+  const rg = e.target.closest('[data-registra]'); if (rg) return registraTasca(rg.dataset.registra);
+  const zm = e.target.closest('img[data-zoom]'); if (zm) return obreVisor(zm);
+  const dc = e.target.closest('[data-doc]'); if (dc) return obreDoc(S.tasques.find(x => x.id === S.det)?.documents?.[+dc.dataset.doc]);
   const ed = e.target.closest('button[data-edit]'); if (ed) return iniciaEdicio(ed.dataset.edit);
   const va = e.target.closest('button[data-val]');
   if (va) { // simulació de la validació del responsable (només en mode prova)
@@ -1173,7 +1353,7 @@ $('#llista-pet').onclick = async e => {
   if (!confirm('Vols esborrar aquesta tasca? Encara no s\'ha enviat.')) return;
   await Magatzem.del(b.dataset.delpet, 'peticions'); await refresca(); toast('Tasca esborrada.');
 };
-$('#btn-cancela').onclick = () => { sortEdicio(); vista('llista'); };
+$('#btn-cancela').onclick = () => { sortEdicio(); tornaDetall(); };
 $('#btn-exporta').onclick = exporta;
 $('#barra-carpeta').onclick = async e => {
   const a = e.target.closest('[data-carpeta]')?.dataset.carpeta; if (!a) return;
@@ -1193,6 +1373,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 // Nova tasca
 $('#form-pet').addEventListener('submit', desaPeticio);
 $('#p-gps').onclick = gps;
+$('#p-ext').onchange = e => { $('#p-ext-camps').hidden = !e.target.checked; };
 $('#p-treu-utm').onclick = treuUbicacio;
 $('#p-parc').onchange = () => { omplElements(); centraParc(); proposaProper(); };
 $('#p-elem').onchange = e => {
@@ -1220,7 +1401,7 @@ $('#btn-surt').onclick = async () => {
   if (S.mapa) { S.mapa.remove(); S.mapa = null; }
   pintaCarpeta('cap'); mostraAcces(); toast('Has sortit. Les dades de la colla s\'han esborrat d\'aquest dispositiu.');
 };
-$('#btn-canvia').onclick = () => { if (S.mapa) { S.mapa.remove(); S.mapa = null; } mostraAcces(); };
+$('#btn-canvia').onclick = () => { if (S.mapa) { S.mapa.remove(); S.mapa = null; } $('#barra-pend').hidden = true; mostraAcces(); };
 $('#acc-entra').onclick = () => {
   const parc = $('#acc-parc').value, br = $('#acc-brigada').value, nom = $('#acc-nom').value.trim(); if (!parc || !br) return;
   error('accnom', $('#acc-nom'), nom.length >= 3 ? '' : 'Escriu el teu nom.'); if (nom.length < 3) return;
