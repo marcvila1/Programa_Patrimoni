@@ -20,6 +20,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea d'acampada",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -193,6 +198,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea d'acampada",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -368,6 +378,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -541,6 +556,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -716,6 +736,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -889,6 +914,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -1064,6 +1094,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -1237,6 +1272,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -1412,6 +1452,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -1585,6 +1630,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -1765,6 +1815,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -1938,6 +1993,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -2113,6 +2173,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -2286,6 +2351,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -2461,6 +2531,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17470",
@@ -2634,6 +2709,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -2809,6 +2889,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -2982,6 +3067,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": null,
@@ -3157,6 +3247,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -3330,6 +3425,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": null,
@@ -3505,6 +3605,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -3678,6 +3783,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -3853,6 +3963,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -4026,6 +4141,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Control d'accés",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -4201,6 +4321,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -4374,6 +4499,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -4549,6 +4679,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -4722,6 +4857,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat Can Comes, s/n",
@@ -4898,6 +5038,11 @@
       "finca_registral": "Número 2124 de Castelló d'Empúries",
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat El Cortalet, s/n",
@@ -5139,6 +5284,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": "Disseminat Mas Matà, s/n",
       "cp": "17486",
@@ -5379,6 +5529,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -5552,6 +5707,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -5727,6 +5887,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -5900,6 +6065,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -6075,6 +6245,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -6248,6 +6423,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -6423,6 +6603,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -6596,6 +6781,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -6771,6 +6961,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -6944,6 +7139,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -7119,6 +7319,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -7292,6 +7497,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -7467,6 +7677,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -7640,6 +7855,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -7815,6 +8035,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -7988,6 +8213,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -8163,6 +8393,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17486",
@@ -8336,6 +8571,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -8513,6 +8753,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25598",
@@ -8686,6 +8931,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -8861,6 +9111,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25530",
@@ -9034,6 +9289,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -9209,6 +9469,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25589",
@@ -9382,6 +9647,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -9557,6 +9827,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25560",
@@ -9730,6 +10005,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -9905,6 +10185,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25528",
@@ -10078,6 +10363,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -10255,6 +10545,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25598",
@@ -10429,6 +10724,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -10602,6 +10902,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -10779,6 +11084,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25528",
@@ -10952,6 +11262,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -11127,6 +11442,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -11300,6 +11620,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -11475,6 +11800,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -11648,6 +11978,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -11823,6 +12158,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25553",
@@ -11996,6 +12336,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -12171,6 +12516,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -12344,6 +12694,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -12522,6 +12877,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -12696,6 +13056,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25528",
@@ -12869,6 +13234,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -13059,6 +13429,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Graieres, 20",
@@ -13251,6 +13626,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer del Barri, 1",
@@ -13445,6 +13825,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Graieres, 2",
@@ -13652,6 +14037,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Carrer del Port, 19",
       "cp": "25553",
@@ -13841,6 +14231,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Llessui Poble, 141",
@@ -14032,6 +14427,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25528",
@@ -14205,6 +14605,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": null,
@@ -14380,6 +14785,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -14553,6 +14963,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": null,
@@ -14728,6 +15143,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25589",
@@ -14901,6 +15321,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": null,
@@ -15076,6 +15501,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25528",
@@ -15249,6 +15679,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": null,
@@ -15424,6 +15859,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25528",
@@ -15597,6 +16037,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer del Barri, 1",
@@ -15772,6 +16217,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -15945,6 +16395,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Centre d'educació ambiental (ecomuseu, aula de natura, centre interpretació, museu)",
+      "tipus": "Museu"
     },
     "localitzacio": {
       "adreca": null,
@@ -16120,6 +16575,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25589",
@@ -16294,6 +16754,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25528",
@@ -16467,6 +16932,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -16657,6 +17127,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -16864,6 +17339,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25589",
@@ -17058,6 +17538,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -17231,6 +17716,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -17438,6 +17928,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -17612,6 +18107,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -17785,6 +18285,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -17977,6 +18482,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carretera de Sant Maurici, 5",
@@ -18184,6 +18694,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25528",
@@ -18357,6 +18872,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -18532,6 +19052,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17700",
@@ -18705,6 +19230,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -18880,6 +19410,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17700",
@@ -19053,6 +19588,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -19228,6 +19768,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17700",
@@ -19401,6 +19946,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -19577,6 +20127,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Major, 2",
@@ -19768,6 +20323,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17700",
@@ -19941,6 +20501,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -20134,6 +20699,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Camí del cementiri, s/n",
       "cp": "17753",
@@ -20326,6 +20896,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17754",
@@ -20499,6 +21074,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -20676,6 +21256,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Amadeu Sudrià, 3",
@@ -20888,6 +21473,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17753",
@@ -21078,6 +21668,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -21251,6 +21846,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -21426,6 +22026,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -21599,6 +22204,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -21774,6 +22384,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25597",
@@ -21947,6 +22562,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -22122,6 +22742,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25567",
@@ -22296,6 +22921,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25586",
@@ -22469,6 +23099,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -22645,6 +23280,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -22827,6 +23467,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25711",
@@ -23000,6 +23645,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -23180,6 +23830,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25513",
@@ -23353,6 +24008,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -23535,6 +24195,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25586",
@@ -23708,6 +24373,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -23885,6 +24555,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25567",
@@ -24060,6 +24735,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -24239,6 +24919,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Únic de Ginestarre, 1",
@@ -24434,6 +25119,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Casa forestal",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25711",
@@ -24624,6 +25314,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Avinguda Valls d'Andorra, 27",
@@ -24836,6 +25531,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Plaça de l'Ajuntament, 2",
       "cp": "25595",
@@ -25012,6 +25712,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25513",
@@ -25187,6 +25892,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": null,
@@ -25368,6 +26078,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -25593,6 +26308,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25567",
@@ -25768,6 +26488,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": null,
@@ -25945,6 +26670,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25711",
@@ -26121,6 +26851,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25586",
@@ -26296,6 +27031,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Major, 14",
@@ -26496,6 +27236,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25574",
@@ -26669,6 +27414,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": null,
@@ -26850,6 +27600,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": "Carrer del Pont, 7",
@@ -27048,6 +27803,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25567",
@@ -27221,6 +27981,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -27396,6 +28161,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25567",
@@ -27569,6 +28339,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -27746,6 +28521,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25711",
@@ -27922,6 +28702,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25711",
@@ -28095,6 +28880,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -28276,6 +29066,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -28483,6 +29278,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": "Disseminat Mas Llavaners, s/n",
       "cp": "25567",
@@ -28673,6 +29473,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25513",
@@ -28862,6 +29667,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -29104,6 +29914,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Carrer Riba, 1",
       "cp": "25595",
@@ -29312,6 +30127,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Passeig del port, s/n",
       "cp": "17258",
@@ -29488,6 +30308,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": true
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Centre d'educació ambiental (ecomuseu, aula de natura, centre interpretació, museu)",
+      "tipus": "Centre de documentació"
+    },
     "localitzacio": {
       "adreca": "Plaça de Quintana i Combis, 17",
       "cp": "17257",
@@ -29663,6 +30488,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -29842,6 +30672,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer del Molí, 18",
@@ -30035,6 +30870,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17256",
@@ -30216,6 +31056,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Magatzem",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Carrer Cerdanya, 14",
       "cp": "17258",
@@ -30389,6 +31234,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer de la Cardina, s/n",
@@ -30568,6 +31418,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -30759,6 +31614,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Passeig del port, s/n",
       "cp": "17258",
@@ -30932,6 +31792,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Eivissa, 1",
@@ -31111,6 +31976,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Casa forestal",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -31302,6 +32172,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "08696",
@@ -31491,6 +32366,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -31698,6 +32578,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "08695",
@@ -31873,6 +32758,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Barcelona, s/n",
@@ -32050,6 +32940,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Plaça de la Font, s/n",
       "cp": "25721",
@@ -32223,6 +33118,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -32416,6 +33316,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Plaça del Pedraforca, 1",
       "cp": "08697",
@@ -32591,6 +33496,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer la Vinya, 1",
@@ -32814,6 +33724,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17869",
@@ -32987,6 +33902,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -33162,6 +34082,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17534",
@@ -33335,6 +34260,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Plaça de la Vila, 4",
@@ -33531,6 +34461,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Carrer del Rec, 5",
       "cp": "17869",
@@ -33712,6 +34647,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17869",
@@ -33886,6 +34826,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17869",
@@ -34059,6 +35004,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -34235,6 +35185,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Passeig de la Taga, 1",
@@ -34458,6 +35413,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17869",
@@ -34634,6 +35594,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17868",
@@ -34807,6 +35772,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -34982,6 +35952,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17488",
@@ -35156,6 +36131,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17488",
@@ -35329,6 +36309,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -35506,6 +36491,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Barraca"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17489",
@@ -35679,6 +36669,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
     },
     "localitzacio": {
       "adreca": null,
@@ -35854,6 +36849,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17488",
@@ -36027,6 +37027,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Corral"
     },
     "localitzacio": {
       "adreca": null,
@@ -36211,6 +37216,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -36401,6 +37411,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Magatzem",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Raval del Mig, 4",
@@ -36607,6 +37622,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Carrer de Llançà, 5",
@@ -36832,6 +37852,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": "Disseminat Mas de la Mata, s/n",
       "cp": "17489",
@@ -37008,6 +38033,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat Mas Margall, s/n",
@@ -37201,6 +38231,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": "Disseminat Mas Rabassers Dabaix, s/n",
       "cp": "17488",
@@ -37374,6 +38409,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -37549,6 +38589,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17489",
@@ -37723,6 +38768,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17489",
@@ -37896,6 +38946,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat Mas Ventós, s/n",
@@ -38106,6 +39161,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17488",
@@ -38279,6 +39339,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -38455,6 +39520,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -38635,6 +39705,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17488",
@@ -38808,6 +39883,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carretera de Roses, s/n",
@@ -39015,6 +40095,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17488",
@@ -39188,6 +40273,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -39363,6 +40453,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43877",
@@ -39536,6 +40631,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -39711,6 +40811,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43877",
@@ -39884,6 +40989,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -40060,6 +41170,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -40239,6 +41354,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43877",
@@ -40417,6 +41537,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Disseminat Mas Buda, s/n",
       "cp": "43877",
@@ -40593,6 +41718,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat Mas Buda, s/n",
@@ -40784,6 +41914,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43877",
@@ -40958,6 +42093,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43877",
@@ -41131,6 +42271,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -41307,6 +42452,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Disseminat Casa de Fusta, s/n",
@@ -41498,6 +42648,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43870",
@@ -41672,6 +42827,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Disseminat Casa de Fusta, s/n",
       "cp": "43870",
@@ -41845,6 +43005,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Disseminat Casa de Fusta, s/n",
@@ -42052,6 +43217,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43870",
@@ -42225,6 +43395,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Disseminat Casa de Fusta, s/n",
@@ -42400,6 +43575,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Disseminat Casa de Fusta, s/n",
       "cp": "43870",
@@ -42573,6 +43753,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Disseminat Casa de Fusta, s/n",
@@ -42764,6 +43949,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43870",
@@ -42937,6 +44127,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -43162,6 +44357,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -43421,6 +44621,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Doctor Martí Buera, 22",
@@ -43699,6 +44904,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Carrer 1 d'octubre, s/n",
       "cp": "43580",
@@ -43894,6 +45104,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43870",
@@ -44070,6 +45285,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43870",
@@ -44243,6 +45463,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -44418,6 +45643,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43870",
@@ -44591,6 +45821,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -44766,6 +46001,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43895",
@@ -44939,6 +46179,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -45114,6 +46359,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43870",
@@ -45287,6 +46537,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -45464,6 +46719,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43870",
@@ -45637,6 +46897,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Avinguda Catalunya, 46",
@@ -45865,6 +47130,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43870",
@@ -46041,6 +47311,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43870",
@@ -46214,6 +47489,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -46392,6 +47672,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17800",
@@ -46565,6 +47850,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -46740,6 +48030,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17811",
@@ -46913,6 +48208,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -47094,6 +48394,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -47285,6 +48590,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17811",
@@ -47458,6 +48768,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat can Jordà, s/n",
@@ -47713,6 +49028,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": "Disseminat can Passavent, s/n",
       "cp": "17800",
@@ -47905,6 +49225,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": "Disseminat can Santa, s/n",
       "cp": "17811",
@@ -48088,6 +49413,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat el Pujolet, s/n",
@@ -48278,6 +49608,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat Mas Tarut, s/n",
@@ -48501,6 +49836,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17800",
@@ -48675,6 +50015,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "17811",
@@ -48848,6 +50193,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Disseminat Mas Molí de les Fonts, s/n",
@@ -49046,6 +50396,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": true
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Avda. Santa Coloma, 47",
       "cp": "17800",
@@ -49236,6 +50591,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43363",
@@ -49409,6 +50769,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -49599,6 +50964,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Comte de Rius, s/n",
@@ -49797,6 +51167,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Carrer Molins, 60",
       "cp": "43371",
@@ -49989,6 +51364,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": "Disseminat Mas de l'Estrem, s/n",
       "cp": "43361",
@@ -50168,6 +51548,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat Mas Roger, s/n",
@@ -50375,6 +51760,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": "Disseminat la Massipa, s/n",
       "cp": "43373",
@@ -50565,6 +51955,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43360",
@@ -50743,6 +52138,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -50924,6 +52324,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -51120,6 +52525,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43372",
@@ -51298,6 +52708,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -51478,6 +52893,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43371",
@@ -51656,6 +53076,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -51836,6 +53261,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43376",
@@ -52014,6 +53444,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -52194,6 +53629,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43375",
@@ -52373,6 +53813,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43374",
@@ -52551,6 +53996,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Plaça de la Bassa, 1",
@@ -52758,6 +54208,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -52931,6 +54386,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Centre d'educació ambiental (ecomuseu, aula de natura, centre interpretació, museu)",
+      "tipus": "Aula de natura"
     },
     "localitzacio": {
       "adreca": "Les Masies, s/n",
@@ -53107,6 +54567,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Casa forestal",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -53298,6 +54763,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -53472,6 +54942,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -53645,6 +55120,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Casa forestal",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -53903,6 +55383,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Casa forestal",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -54095,6 +55580,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -54269,6 +55759,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Caseta"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -54442,6 +55937,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -54621,6 +56121,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -54828,6 +56333,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43440",
@@ -55009,6 +56519,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -55182,6 +56697,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -55357,6 +56877,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -55530,6 +57055,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -55710,6 +57240,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -55883,6 +57418,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -56058,6 +57598,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43364",
@@ -56231,6 +57776,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -56406,6 +57956,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -56579,6 +58134,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -56754,6 +58314,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43440",
@@ -56927,6 +58492,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -57102,6 +58672,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -57275,6 +58850,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -57450,6 +59030,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43440",
@@ -57623,6 +59208,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -57798,6 +59388,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43430",
@@ -57971,6 +59566,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -58147,6 +59747,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Les Masies, s/n",
@@ -58340,6 +59945,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43596",
@@ -58518,6 +60128,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -58698,6 +60313,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Ctra. Alfara de Carles als Reguers, km 0.3",
       "cp": "43528",
@@ -58871,6 +60491,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -59051,6 +60676,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43520",
@@ -59230,6 +60860,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43560",
@@ -59403,6 +61038,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -59582,6 +61222,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -59764,6 +61409,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43597",
@@ -59945,6 +61595,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43596",
@@ -60124,6 +61779,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43560",
@@ -60297,6 +61957,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -60477,6 +62142,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43514",
@@ -60655,6 +62325,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -60835,6 +62510,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43520",
@@ -61009,6 +62689,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43593",
@@ -61182,6 +62867,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea interpretativa",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Disseminat Mas Quiquet, s/n",
@@ -61362,6 +63052,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea interpretativa",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43596",
@@ -61541,6 +63236,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43593",
@@ -61719,6 +63419,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Casa forestal",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -61910,6 +63615,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43520",
@@ -62086,6 +63796,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43520",
@@ -62260,6 +63975,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43560",
@@ -62433,6 +64153,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -62609,6 +64334,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Ca la Vila, 8",
@@ -62791,6 +64521,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Casa forestal",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43520",
@@ -62971,6 +64706,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Ctra. T-330, km 27",
@@ -63180,6 +64920,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Passeig de la Clotada, 23-25",
       "cp": "43560",
@@ -63386,6 +65131,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43520",
@@ -63560,6 +65310,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Carrer Bailén, 9",
       "cp": "43520",
@@ -63733,6 +65488,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -63925,6 +65685,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Aragó, 2",
@@ -64122,6 +65887,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Carrer Picasso, 18",
@@ -64336,6 +66106,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43520",
@@ -64514,6 +66289,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -64694,6 +66474,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43593",
@@ -64873,6 +66658,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43596",
@@ -65051,6 +66841,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -65242,6 +67037,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43597",
@@ -65420,6 +67220,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -65616,6 +67421,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43528",
@@ -65811,6 +67621,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43520",
@@ -66000,6 +67815,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -66196,6 +68016,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Àrea de lleure",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43595",
@@ -66388,6 +68213,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43520",
@@ -66564,6 +68394,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Ctra. T-330, km 27",
       "cp": "43595",
@@ -66738,6 +68573,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
+    },
     "localitzacio": {
       "adreca": "Disseminat Mas Amat, s/n",
       "cp": "43560",
@@ -66911,6 +68751,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat Mas Burot, s/n",
@@ -67091,6 +68936,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43520",
@@ -67265,6 +69115,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43527",
@@ -67438,6 +69293,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -67620,6 +69480,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Mirador",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "43593",
@@ -67799,6 +69664,11 @@
       "tipus_finca": "urbana",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Carrer Clavell, 52",
       "cp": "43514",
@@ -67977,6 +69847,11 @@
       "finca_registral": null,
       "tipus_finca": "urbana",
       "proteccio_patrimoni": true
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Avda. Val de Zafán, s/n",
@@ -68170,6 +70045,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25154",
@@ -68343,6 +70223,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
     },
     "localitzacio": {
       "adreca": null,
@@ -68518,6 +70403,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Punt de guaita (torre de guaita, aguait, observatori)",
+      "tipus": "Observatori"
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25154",
@@ -68691,6 +70581,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Disseminat Mas de Melons, s/n",
@@ -68882,6 +70777,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Aparcament",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": "Disseminat Mas de Melons, s/n",
       "cp": "25154",
@@ -69055,6 +70955,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": null,
@@ -69230,6 +71135,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25154",
@@ -69404,6 +71314,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25154",
@@ -69577,6 +71492,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Disseminat Mas de Melons, s/n",
@@ -69773,6 +71693,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
     },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25154",
@@ -69946,6 +71871,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Disseminat Mas de Melons, s/n",
@@ -70138,6 +72068,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat Mas de Matxerri, s/n",
@@ -70360,6 +72295,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": "Equipament",
+      "element": "Edificació (barraca, mas, caseta, borda, etc)",
+      "tipus": "Mas"
     },
     "localitzacio": {
       "adreca": "Disseminat Mas de Melons, s/n",
@@ -70585,6 +72525,11 @@
       "tipus_finca": "rustica",
       "proteccio_patrimoni": true
     },
+    "equipament": {
+      "ambit": "Infraestructura hídrica",
+      "element": "Pous",
+      "tipus": null
+    },
     "localitzacio": {
       "adreca": null,
       "cp": "25154",
@@ -70758,6 +72703,11 @@
       "finca_registral": null,
       "tipus_finca": "rustica",
       "proteccio_patrimoni": false
+    },
+    "equipament": {
+      "ambit": null,
+      "element": null,
+      "tipus": null
     },
     "localitzacio": {
       "adreca": "Disseminat Mas de Melons, s/n",

@@ -451,11 +451,12 @@
     <div class="cap-modul">
       <div>
         <h1 id="t-patrimoni">Gestió del Patrimoni</h1>
-        <p>Tria un espai natural per veure'n els immobles. Clica un immoble per consultar-ne la fitxa i edita-la si cal: cada canvi queda registrat amb la persona responsable.</p>
+        <p>Tria un espai natural per veure'n els béns patrimonials, tant els arquitectònics (edificis, refugis…) com els que no ho són (camins, infraestructures, senyalització, deixalles…), classificats per àmbit. Clica un bé per consultar-ne la fitxa i edita-la si cal: cada canvi queda registrat amb la persona responsable.</p>
       </div>
       <div class="accions-modul">
         <button type="button" class="btn btn-secondary" id="btn-registre">Registre de canvis</button>
-        <button type="button" class="btn btn-primary" id="btn-nou" disabled title="Tria primer un espai natural">＋ Nou immoble</button>
+        <button type="button" class="btn btn-secondary" id="btn-pujada" title="Dóna d'alta molts béns alhora des d'un fitxer Excel">📥 Pujada massiva (Excel)</button>
+        <button type="button" class="btn btn-primary" id="btn-nou" disabled title="Tria primer un espai natural">＋ Nou bé patrimonial</button>
       </div>
     </div>
     <div class="barra-parc">
@@ -468,16 +469,17 @@
 
     <div id="vista-parc" hidden>
       <div class="layout-patrimoni">
-        <aside class="panell-llista" aria-label="Immobles de l'espai">
+        <aside class="panell-llista" aria-label="Béns patrimonials de l'espai">
           <div class="llista-eines">
-            <input type="search" id="cerca-immoble" placeholder="Cerca per nom, codi o municipi" aria-label="Cerca immobles">
+            <input type="search" id="cerca-immoble" placeholder="Cerca per nom, codi o municipi" aria-label="Cerca béns patrimonials">
+            <select id="filtre-ambit-llista" aria-label="Filtra per àmbit"></select>
             <select id="filtre-tipus-llista" aria-label="Filtra per tipus d'element"></select>
           </div>
           <div id="llista-recompte" class="llista-recompte"></div>
           <ul id="llista-immobles" class="llista-immobles"></ul>
         </aside>
         <section id="panell-fitxa" class="panell-fitxa" aria-live="polite">
-          <div class="fitxa-buida">Selecciona un immoble de la llista per veure'n la fitxa.</div>
+          <div class="fitxa-buida">Selecciona un bé de la llista per veure'n la fitxa.</div>
         </section>
       </div>
     </div>
@@ -492,7 +494,7 @@
     <div class="cap-modul">
       <div>
         <h1 id="t-dades">Gestió de Dades</h1>
-        <p>Consulta el conjunt del patrimoni filtrant per qualsevol camp. El mapa, els indicadors i la taula es mostren amb els immobles que compleixen els filtres.</p>
+        <p>Consulta el conjunt del patrimoni filtrant per qualsevol camp. El mapa, els indicadors i la taula es mostren amb els béns que compleixen els filtres.</p>
       </div>
       <div class="accions-modul">
         <button type="button" class="btn btn-secondary" id="btn-csv">Exporta a CSV</button>
@@ -509,18 +511,19 @@
         <div id="kpis" class="kpis"></div>
         <div class="targeta">
           <div class="targeta-cap">
-            <h2>Mapa dels immobles</h2>
+            <h2>Mapa dels béns</h2>
             <label><input type="checkbox" id="ajusta-mapa" checked> Ajusta el mapa als resultats</label>
           </div>
-          <div id="mapa-dades" class="mapa-dades" role="region" aria-label="Mapa dels immobles filtrats"></div>
+          <div id="mapa-dades" class="mapa-dades" role="region" aria-label="Mapa dels béns filtrats"></div>
           <div id="mapa-nota" class="nota-mapa"></div>
         </div>
         <div class="dues-col">
+          <div class="targeta"><h2>Per àmbit</h2><div id="dist-ambit" class="barres"></div></div>
           <div class="targeta"><h2>Per estat de conservació</h2><div id="dist-estat" class="barres"></div></div>
           <div class="targeta"><h2>Per tipus d'element <span class="text-small text-muted">(els 10 més freqüents)</span></h2><div id="dist-tipus" class="barres"></div></div>
         </div>
         <div class="targeta">
-          <div class="targeta-cap"><h2>Immobles</h2><span id="taula-info" class="text-small text-muted"></span></div>
+          <div class="targeta-cap"><h2>Béns patrimonials</h2><span id="taula-info" class="text-small text-muted"></span></div>
           <div class="taula-wrap"><table id="taula-dades" class="taula"></table></div>
           <div id="paginacio" class="paginacio"></div>
         </div>
@@ -845,8 +848,16 @@ function htmlMotius(motius) {
     : '<ul class="motius-auto buit"><li>Cap: el contracte és vigent i no és de paraula.</li></ul>';
 }
 
+/** Classificació d'equipaments (àmbit › element › tipus). Es fa servir si catalegs.json encara no la porta. */
+const CAT_EQUIPAMENTS = [{"ambit":"Accessos","elements":[{"nom":"Camí asfaltat"},{"nom":"Cadenats i portalleres"},{"nom":"Senders"},{"nom":"Camí de terra"}]},{"ambit":"Altres","elements":[{"nom":"Altres","manual":true}]},{"ambit":"Deixalles","elements":[{"nom":"Plantació de marihuana"},{"nom":"Gestió de deixalles i runes"}]},{"ambit":"Element interès cultural","elements":[{"nom":"Far"},{"nom":"Ermita"},{"nom":"Altre element interès cultural"},{"nom":"Font interès cultural"}]},{"ambit":"Equipament","elements":[{"nom":"Centre de recepció de visitants"},{"nom":"Centre d'educació ambiental (ecomuseu, aula de natura, centre interpretació, museu)","tipus":["Sala d'exposicions","Sala cultural","Camp d'aprenentatge","Aula de natura","Ecomuseu","Centre d'interpretació","Centre de documentació","Museu","Jardí botànic"]},{"nom":"Centres de fauna i flora (viver, centre de reproducció, estació biològica)","tipus":["Centre de fauna","Centre de flora","Centre de reproducció","Viver","Estació biològica","Centre piscícola"]},{"nom":"Comptador de vehicles o persones"},{"nom":"Control d'accés"},{"nom":"Casa forestal"},{"nom":"Magatzem"},{"nom":"Itineraris"},{"nom":"Edificació (barraca, mas, caseta, borda, etc)","tipus":["Caseta","Barraca","Bunquer","Cabana","Casa","Corral","Mas","Xalet","Residència"]},{"nom":"Oficina de turisme"},{"nom":"Punt d'informació"},{"nom":"Seu de l'ENPE"},{"nom":"Àrea de lleure"},{"nom":"Font equipament"},{"nom":"Aparcament"},{"nom":"Allotjament (refugi, alberg, campament, casa de colònies)","tipus":["Refugi recerca","Refugi lliure","Refugi treballadors","Casa de colònies","Alberg","Refugi guardat"]},{"nom":"Estació meteorològica"},{"nom":"Mirador"},{"nom":"Àrea d'acampada"},{"nom":"Àrea interpretativa"},{"nom":"Punt de guaita (torre de guaita, aguait, observatori)","tipus":["Observatori","Torre de guaita","Vista","Aguait"]}]},{"ambit":"Estudis i seguiment","elements":[{"nom":"Cens"},{"nom":"Seguiment i suport"},{"nom":"Inventari"}]},{"ambit":"Formació","elements":[]},{"ambit":"Informació","elements":[{"nom":"Informació"},{"nom":"Fulletons"}]},{"ambit":"Infraestructura prevenció i extinció incendis","elements":[{"nom":"Bassa incendis"},{"nom":"Franja"},{"nom":"Pista"}]},{"ambit":"Infraestructura hídrica","elements":[{"nom":"Pous"},{"nom":"Bassa"},{"nom":"Sistemes de bombeig"},{"nom":"Canals i sèquies"},{"nom":"Regs"},{"nom":"Malecons"},{"nom":"Font"},{"nom":"Comportes"}]},{"ambit":"Infraestructura ramadera","elements":[{"nom":"Bassa ramadera"},{"nom":"Pas canadenc"},{"nom":"Tanca ramadera"},{"nom":"Portera"},{"nom":"Abeurador"}]},{"ambit":"Maquinaria i vehicles","elements":[]},{"ambit":"Millora hàbitats, fauna i flora","elements":[{"nom":"Flora"},{"nom":"Fauna"},{"nom":"Hàbitat"},{"nom":"Arbre monumental"},{"nom":"Tanca protecció"}]},{"ambit":"Reunió","elements":[]},{"ambit":"Senyalització","elements":[{"nom":"Direccional"},{"nom":"Faristol"},{"nom":"Pivot"},{"nom":"Informació (Pautes, cartellera...)"},{"nom":"Altres"}]},{"ambit":"Ús públic","elements":[{"nom":"Fires"},{"nom":"Actes del Parc"},{"nom":"Activitats d'Educació Ambiental"}]}];
+function aplicaEquipament(el) {
+  if (!el.equipament || typeof el.equipament !== 'object') el.equipament = { ambit: null, element: null, tipus: null };
+  for (const k of ['ambit', 'element', 'tipus']) if (!(k in el.equipament)) el.equipament[k] = null;
+}
 function indexa() {
   for (const [k, v] of Object.entries(CAT_EXECUCIO)) if (!S.cat.tancats[k]) S.cat.tancats[k] = v;
+  if (!Array.isArray(S.cat.equipaments) || !S.cat.equipaments.length) S.cat.equipaments = CAT_EQUIPAMENTS;
+  S.elements.forEach(aplicaEquipament);   // dades antigues sense el camp
   S.elements.forEach(aplicaExecucio);   // dades antigues sense el camp, o contracte caducat des de la darrera càrrega
   S.perId = new Map(S.elements.map(e => [e.id, e]));
   construeixDatalists();
@@ -892,6 +903,11 @@ const GRUPS = [
     F('identificacio.tipus_finca', 'Tipus de finca', 'enum', { c: 'tipus_finca' }),
     F('identificacio.proteccio_patrimoni', 'Protecció patrimonial', 'bool'),
     F('notes.identificacio', 'Aclariments', 'textarea', { ample: true }),
+  ] },
+  { id: 'equip', t: 'Equipament (classificació)', obert: true, camps: [
+    F('equipament.ambit', 'Àmbit', 'equip'),
+    F('equipament.element', 'Element', 'equip'),
+    F('equipament.tipus', 'Tipus', 'equip'),
   ] },
   { id: 'exec', t: "Estat d'execució", obert: true, camps: [
     F('estat_execucio.estat', "Estat d'execució", 'enum', { c: 'estat_execucio', req: true }),
@@ -1009,6 +1025,47 @@ const ZONA_CAMPS = [
 const CAMPS_PLANS = GRUPS.flatMap(g => g.camps).filter(f => f.t !== 'requisits');
 const DEFS = new Map([...CAMPS_PLANS.map(f => [f.p, f]), ...ZONA_CAMPS.map(f => ['zones.*.' + f.p, { ...f, p: 'zones.*.' + f.p }])]);
 const defDe = cami => DEFS.get(cami.replace(/^zones\.\d+\./, 'zones.*.'));
+
+// ---------- Equipament: classificació àmbit › element › tipus ----------
+const EQ_SENSE = '__sense';
+const eqAmbits = () => (S.cat.equipaments || []).map(a => a.ambit);
+const eqElements = ambit => (S.cat.equipaments || []).find(a => a.ambit === ambit)?.elements || [];
+const eqElement = (ambit, element) => eqElements(ambit).find(x => x.nom === element) || null;
+/** «Edificació (barraca, mas…)» → «Edificació» */
+const eqCurt = nom => String(nom || '').replace(/\s*\(.*$/, '').trim();
+const eqText = e => [e.equipament?.ambit, e.equipament?.element && eqCurt(e.equipament.element), e.equipament?.tipus].filter(Boolean).join(' › ');
+function opcionsSelect(llista, v, textBuit) {
+  const fora = v != null && !llista.includes(v) ? `<option value="${esc(v)}" selected>${esc(v)} (fora de catàleg)</option>` : '';
+  return `<option value="">${esc(textBuit)}</option>${fora}${llista.map(x => `<option value="${esc(x)}" ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('')}`;
+}
+/** Control d'un dels tres nivells. L'element depèn de l'àmbit i el tipus de l'element. */
+function controlEquip(p, v, attrs, ambit, element) {
+  const nivell = p.split('.')[1];
+  if (nivell === 'ambit') return `<select ${attrs}>${opcionsSelect(eqAmbits(), v, '— Sense classificar —')}</select>`;
+  if (nivell === 'element') {
+    const els = eqElements(ambit).map(x => x.nom);
+    if (!els.length) return `<select ${attrs} disabled><option value="">${ambit ? '— Aquest àmbit no té elements —' : "— Tria primer l'àmbit —"}</option></select>`;
+    return `<select ${attrs}>${opcionsSelect(els, v, "— Tria l'element —")}</select>`;
+  }
+  const el = eqElement(ambit, element);
+  if (el?.manual) return `<input type="text" ${attrs} value="${esc(v ?? '')}" maxlength="150" placeholder="Descriu l'element (entrada manual)" autocomplete="off">`;
+  if (el?.tipus?.length) return `<select ${attrs}>${opcionsSelect(el.tipus, v, '— Sense tipus —')}</select>`;
+  return `<select ${attrs} disabled><option value="">${element ? '— Aquest element no té tipus —' : "— Tria primer l'element —"}</option></select>`;
+}
+/** En el formulari, refà l'element i el tipus quan canvia l'àmbit, o el tipus quan canvia l'element. */
+function sincronitzaEquipament(cami) {
+  const q = c => $(`[data-cami="equipament.${c}"]`);
+  const attrsDe = i => `id="${i.id}" data-cami="${esc(i.dataset.cami)}" data-def="${esc(i.dataset.def)}"`;
+  const amb = q('ambit'), ele = q('element');
+  if (!amb || !ele) return;
+  const ambit = amb.value || null;
+  if (cami === 'equipament.ambit') {
+    const nom = eqElements(ambit).some(x => x.nom === ele.value) ? ele.value : null;
+    ele.outerHTML = controlEquip('equipament.element', nom, attrsDe(ele), ambit, null);
+  }
+  const tip = q('tipus'), element = q('element').value || null, cat = eqElement(ambit, element), v = tip.value || null;
+  tip.outerHTML = controlEquip('equipament.tipus', cat?.manual ? v : cat?.tipus?.includes(v) ? v : null, attrsDe(tip), ambit, element);
+}
 
 /** Valor llegible (text pla) d'un camp. */
 function textValor(f, v) {
@@ -1219,6 +1276,22 @@ const Carpeta = (() => {
     return { elements, historial };
   }
 
+  /** Desa diversos béns nous d'una vegada (pujada massiva). Tot o res: si algun identificador ja existeix, no en desa cap. */
+  async function desaLot(nous, entrades) {
+    const dir = await subcarpeta();
+    const elements = (await llegeix('elements.json', dir)) || [];
+    const ids = new Set(elements.map(e => e.id));
+    const repetit = nous.find(e => ids.has(e.id));
+    if (repetit) throw Object.assign(new Error(`Ja existeix un bé amb l'identificador ${repetit.id}: algú l'ha donat d'alta mentre preparaves la pujada.`), { conflicte: true });
+    await copiaSeguretat(dir, elements);
+    elements.push(...nous);
+    await escriu('elements.json', elements, dir);
+    const historial = (await llegeix('historial_canvis.json', dir)) || [];
+    historial.push(...entrades);
+    await escriu('historial_canvis.json', historial, dir);
+    return { elements, historial };
+  }
+
   /** Desa una tasca de manteniment (i la seva fotografia). Rellegeix el fitxer abans d'escriure. */
   async function desaManteniment(tasca, versioEsperada, esAlta, fotos = []) {
     const dir = await subcarpeta();
@@ -1315,7 +1388,7 @@ const Carpeta = (() => {
     const descarregar = S.pendents ? boto('descarrega', 'Descarrega els fitxers') : '';
     b.className = 'barra-carpeta ' + estat;
     b.innerHTML = {
-      connectada: `📁 Dades a la carpeta <strong>${esc(nom)}\\${CONFIG.SUBCARPETA}</strong> · ${S.elements.length} immobles · els canvis es desen directament a la carpeta
+      connectada: `📁 Dades a la carpeta <strong>${esc(nom)}\\${CONFIG.SUBCARPETA}</strong> · ${S.elements.length} béns · els canvis es desen directament a la carpeta
         <span class="botons">${boto('recarrega', 'Recarrega')}${boto('connectar', 'Canvia la carpeta')}</span>`,
       permis: `📁 Cal tornar a donar permís a la carpeta <strong>${esc(nom)}</strong>.${pend} <span class="botons">${descarregar}${boto('reconnectar', 'Permet l’accés')}</span>`,
       cap: `📁 Les dades es llegeixen del GitHub. Per desar canvis, connecta una carpeta de treball.${pend} <span class="botons">${descarregar}${boto('connectar', 'Connecta la carpeta')}</span>`,
@@ -1394,7 +1467,7 @@ const Carpeta = (() => {
     else if (a === 'recarrega') recarregaDades().then(() => { repinta(); toast('Dades recarregades de la carpeta.'); });
     else if (a === 'descarrega') descarregaPendents();
   });
-  return { disponible, inicia, finestraInicial, connectar, llegeixTot, desa, desaManteniment, desaRegistre, generaPeriodiques, llegeixBlob, escriuFitxer, escriuAvis, llegeixFitxer: nom => llegeix(nom), pinta, repinta, activa: () => !!arrel, nom: () => arrel?.name, estat: null };
+  return { disponible, inicia, finestraInicial, connectar, llegeixTot, desa, desaLot, desaManteniment, desaRegistre, generaPeriodiques, llegeixBlob, escriuFitxer, escriuAvis, llegeixFitxer: nom => llegeix(nom), pinta, repinta, activa: () => !!arrel, nom: () => arrel?.name, estat: null };
 })();
 
 function dadesActuals() {
@@ -1506,7 +1579,7 @@ function pintaSelectorParc() {
     const els = elementsDe(c), def = els.filter(e => e.construccio?.deficiencies?.detectades || e.construccio?.riscos?.detectats).length;
     return `<button type="button" class="parc-card" data-parc="${esc(c)}">
         <div class="codi">${esc(c)}</div><h3>${esc(nomUnitat(c))}</h3>
-        <div><span class="n">${els.length}</span> <span class="text-muted">immobles</span></div>
+        <div><span class="n">${els.length}</span> <span class="text-muted">béns</span></div>
         <div class="text-small text-muted">${def ? `${def} amb deficiències o riscos` : 'Sense deficiències ni riscos detectats'}</div>
       </button>`;
   }).join('');
@@ -1520,14 +1593,17 @@ async function triaParc(c, { mantenirSeleccio = false } = {}) {
   $('#vista-inici').hidden = !!S.parc;
   $('#vista-parc').hidden = !S.parc;
   $('#btn-nou').disabled = !S.parc;
-  $('#btn-nou').title = S.parc ? `Afegeix un immoble a ${nomUnitat(S.parc)}` : 'Tria primer un espai natural';
+  $('#btn-nou').title = S.parc ? `Afegeix un bé patrimonial a ${nomUnitat(S.parc)}` : 'Tria primer un espai natural';
   if (!S.parc) return;
   if (!mantenirSeleccio) { S.sel = null; $('#cerca-immoble').value = ''; }
   const tipus = [...new Set(elementsDe(S.parc).map(e => e.identificacio?.tipus_element).filter(Boolean))].sort(ordCa);
   $('#filtre-tipus-llista').innerHTML = `<option value="">Tots els tipus d'element</option>` + tipus.map(t => `<option>${esc(t)}</option>`).join('');
+  const ambits = [...new Set(elementsDe(S.parc).map(e => e.equipament?.ambit).filter(Boolean))].sort(ordCa);
+  $('#filtre-ambit-llista').innerHTML = `<option value="">Tots els àmbits</option>` + ambits.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('')
+    + (elementsDe(S.parc).some(e => !e.equipament?.ambit) ? `<option value="${EQ_SENSE}">Sense classificar</option>` : '');
   pintaLlista();
   if (S.sel && S.perId.has(S.sel)) pintaFitxa(S.perId.get(S.sel));
-  else $('#panell-fitxa').innerHTML = `<div class="fitxa-buida">Selecciona un immoble de la llista per veure'n la fitxa.</div>`;
+  else $('#panell-fitxa').innerHTML = `<div class="fitxa-buida">Selecciona un bé de la llista per veure'n la fitxa.</div>`;
 }
 $('#sel-parc').addEventListener('change', e => triaParc(e.target.value));
 $('#avisos-vigencia').addEventListener('click', e => { const b = e.target.closest('[data-ves]'); if (b) vesAElement(b.dataset.ves); });
@@ -1535,23 +1611,25 @@ $('#parcs-resum').addEventListener('click', e => { const b = e.target.closest('[
 
 function pintaLlista() {
   const q = $('#cerca-immoble').value.trim().toLowerCase();
-  const tipus = $('#filtre-tipus-llista').value;
+  const tipus = $('#filtre-tipus-llista').value, ambit = $('#filtre-ambit-llista').value;
   const tots = elementsDe(S.parc).sort((a, b) => ordCa(a.identificacio?.nom, b.identificacio?.nom));
   const els = tots.filter(e => (!tipus || e.identificacio?.tipus_element === tipus) &&
+    (!ambit || (ambit === EQ_SENSE ? !e.equipament?.ambit : e.equipament?.ambit === ambit)) &&
     (!q || [e.identificacio?.nom, e.codi, e.localitzacio?.municipi, e.identificacio?.titol, ...(e.identificacio?.altres_noms || [])]
       .some(t => String(t || '').toLowerCase().includes(q))));
-  $('#llista-recompte').textContent = els.length === tots.length ? `${tots.length} immobles` : `${els.length} de ${tots.length} immobles`;
+  $('#llista-recompte').textContent = els.length === tots.length ? `${tots.length} béns` : `${els.length} de ${tots.length} béns`;
   $('#llista-immobles').innerHTML = els.map(e => `<li><button type="button" data-id="${esc(e.id)}" class="${e.id === S.sel ? 'sel' : ''}">
       <span class="nom">${esc(e.identificacio?.nom || e.codi)}</span>
-      <span class="sub">${esc([e.identificacio?.tipus_element, e.localitzacio?.municipi].filter(Boolean).join(' · '))}</span>
+      <span class="sub">${esc([e.identificacio?.tipus_element, e.equipament?.ambit, e.localitzacio?.municipi].filter(Boolean).join(' · '))}</span>
       <span class="linia">${htmlExecucio(e.estat_execucio)} ${htmlEstat(e.construccio?.estat_conservacio)}
         ${e.meta?.pendents?.length ? '<span class="marca" title="Té dades pendents">pendent</span>' : ''}
         ${avisVigencia(e) ? `<span class="marca" title="${esc(avisVigencia(e).text)}">⏰ venç ${esc(fmtData(avisVigencia(e).data))}</span>` : ''}
         ${unitatsDe(e).length > 1 ? `<span class="marca comp" title="Compartit amb ${esc(unitatsDe(e).filter(u => u !== S.parc).join(', '))}">compartit</span>` : ''}</span>
-    </button></li>`).join('') || `<li class="fitxa-buida">Cap immoble coincideix amb la cerca.</li>`;
+    </button></li>`).join('') || `<li class="fitxa-buida">Cap bé coincideix amb la cerca.</li>`;
 }
 $('#cerca-immoble').addEventListener('input', pintaLlista);
 $('#filtre-tipus-llista').addEventListener('change', pintaLlista);
+$('#filtre-ambit-llista').addEventListener('change', pintaLlista);
 $('#llista-immobles').addEventListener('click', async e => {
   const b = e.target.closest('[data-id]');
   if (!b || b.dataset.id === S.sel && !S.edicio) return;
@@ -1712,6 +1790,7 @@ function htmlInput(f, v, cami) {
       inp = `<select ${attrs}><option value="">— Sense dada —</option>${fora}${ops.map(([k, l]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
       break;
     }
+    case 'equip': inp = controlEquip(f.p, v, attrs, get(S.edicio?.original || {}, 'equipament.ambit'), get(S.edicio?.original || {}, 'equipament.element')); break;
     case 'date': inp = `<input type="date" ${attrs} value="${esc(val)}">`; break;
     case 'open': inp = `<input type="text" ${attrs} list="${dlId(f.p)}" value="${esc(val)}" autocomplete="off">`; break;
     case 'int': case 'num': inp = `<input type="text" inputmode="${f.t === 'int' ? 'numeric' : 'decimal'}" ${attrs} value="${esc(val)}">`; break;
@@ -1736,11 +1815,12 @@ function plantillaZona(n) {
     adaptat_discapacitats: null, presencia_personal_parc: null, presencia_personal_alie: null, regim_personal_alie: null,
     tipus_presencia_personal: null, detall_presencia_personal: null, necessitat_permis_previ: null, inclos_pla_autoproteccio: null };
 }
-function plantillaElement(u, codi, nom, tipus) {
+function plantillaElement(u, codi, nom, tipus, eq = {}) {
   return {
     id: `${u}/${codi}`, codi, unitat: u, unitats: [u],
     identificacio: { nom, titol: nom, altres_noms: [], tipus_element: tipus, destinacio_principal: null, tipus_propietat: null, titular: null,
       referencia_cadastral: null, referencia_cadastral_nota: null, finca_registral: null, tipus_finca: null, proteccio_patrimoni: null },
+    equipament: { ambit: eq.ambit ?? null, element: eq.element ?? null, tipus: null },
     localitzacio: { adreca: null, cp: null, municipi: null, localitzacio_cadastre: { text: null, poligon: null, parcela: null },
       tipus_acces: null, acces_adaptat: null, utm: { x: null, y: null, text_original: null }, altitud_m: null },
     construccio: { any_construccio: { valor: null, text: null, precisio: 'desconegut' }, reformes: { estat: 'desconegut', anys: [], descripcio: null },
@@ -1883,6 +1963,7 @@ function ajudaEmplenament(e) {
   const inp = e.target;
   if (!inp.dataset?.cami) return;
   const cami = inp.dataset.cami, f = defDe(cami);
+  if (e.type === 'change' && (cami === 'equipament.ambit' || cami === 'equipament.element')) sincronitzaEquipament(cami);
   if (e.type === 'change' && (cami === 'estat_execucio.estat' || cami === 'estat_execucio.fase' || CAMPS_CONTRACTE.includes(cami))) sincronitzaExecucio(CAMPS_CONTRACTE.includes(cami));
   else if (e.type === 'change' && S.edicio && CAMPS_REQUISITS.has(cami)) pintaRequisitsFase();
   if (cami === 'localitzacio.municipi' && e.type === 'change') {
@@ -1956,6 +2037,17 @@ function recullFormulari() {
   });
   sincronitzaZones();
   nou.zones = ed.zones.map((z, i) => ({ ...plantillaZona(i + 1), ...z, numero: i + 1 }));
+  // Equipament: àmbit obligatori a l'alta; l'element, si l'àmbit en té; el tipus depèn de l'element
+  const eq = nou.equipament || (nou.equipament = { ambit: null, element: null, tipus: null });
+  const marcaEq = (cami, msg) => {
+    const inp = $(`[data-cami="${cami}"]`), c = inp?.closest('.camp');
+    if (c) { c.classList.add('te-error'); const b = c.querySelector('.camp-error'); if (b) { b.hidden = false; b.textContent = msg; } }
+    return inp;
+  };
+  if (ed.esAlta && !eq.ambit) errors.push({ inp: marcaEq('equipament.ambit', "Cal classificar el bé: tria l'àmbit."), f: { l: 'Equipament: àmbit' } });
+  else if (eq.ambit && eqElements(eq.ambit).length && !eq.element) errors.push({ inp: marcaEq('equipament.element', "Cal triar l'element."), f: { l: 'Equipament: element' } });
+  if (!eq.ambit) eq.element = null;
+  if (!eq.element) eq.tipus = null;
   // Si es canvien les coordenades, el text original de l'Excel deixa de ser vàlid
   const u0 = ed.original.localitzacio?.utm || {}, u1 = nou.localitzacio.utm;
   if ((u0.x !== u1.x || u0.y !== u1.y) && u1.text_original) u1.text_original = null;
@@ -2042,7 +2134,7 @@ async function revisaIDesa() {
   if (!canvis.length && !ed.esAlta) { toast('No hi ha cap canvi per desar.', 'avis'); return; }
   const avisos = avisosCoherencia(nou);
   const r = await finestra({
-    titol: ed.esAlta ? 'Alta d\'un immoble nou' : 'Revisa els canvis',
+    titol: ed.esAlta ? 'Alta d\'un bé patrimonial nou' : 'Revisa els canvis',
     ampla: true,
     cos: `<p><strong>${esc(nou.identificacio.nom)}</strong> <span class="text-muted">(${esc(nou.id)})</span></p>
       <p class="text-small">Responsable: <strong>${esc(S.usuari?.nom)}</strong>${S.usuari?.unitat ? ' · ' + esc(S.usuari.unitat) : ''} · ${Carpeta.activa() ? `es desarà a la carpeta <strong>${esc(Carpeta.nom())}</strong>` : '<strong>sense carpeta</strong>: caldrà descarregar els fitxers'}</p>
@@ -2088,7 +2180,7 @@ async function revisaIDesa() {
   S.sel = nou.id;
   refrescaTot();
   Carpeta.repinta();
-  const fet = entrada.accio === 'alta' ? `Immoble donat d'alta: ${nou.identificacio.nom}.` : `Canvis desats (${canvis.length}).`;
+  const fet = entrada.accio === 'alta' ? `Bé patrimonial donat d'alta: ${nou.identificacio.nom}.` : `Canvis desats (${canvis.length}).`;
   toast(Carpeta.activa() ? fet : `${fet} Recorda descarregar els fitxers: encara no s'han desat en cap carpeta.`, Carpeta.activa() ? 'ok' : 'avis', Carpeta.activa() ? 4500 : 9000);
 }
 
@@ -2097,10 +2189,12 @@ $('#btn-nou').addEventListener('click', async () => {
   if (!S.parc || !(await potSortirEdicio())) return;
   if (!(await comprovaOnDesar())) return;
   const r = await finestra({
-    titol: `＋ Nou immoble a ${esc(S.parc)}`,
+    titol: `＋ Nou bé patrimonial a ${esc(S.parc)}`,
     cos: `<p class="text-small">${esc(nomUnitat(S.parc))}</p>
       <div class="camp"><label for="n-nom" class="required">Nom</label><input type="text" id="n-nom"><div class="camp-error" hidden></div></div>
-      <div class="camp"><label for="n-tipus" class="required">Tipus d'element</label><input type="text" id="n-tipus" list="${dlId('identificacio.tipus_element')}" autocomplete="off"><div class="camp-error" hidden></div></div>
+      <div class="camp"><label for="n-ambit" class="required">Àmbit</label><select id="n-ambit">${opcionsSelect(eqAmbits(), null, '— Tria l\'àmbit —')}</select><div class="camp-error" hidden></div></div>
+      <div class="camp"><label for="n-element">Element</label><select id="n-element" disabled><option value="">— Tria primer l'àmbit —</option></select><div class="camp-error" hidden></div></div>
+      <div class="camp"><label for="n-tipus" class="required">Tipus d'element</label><input type="text" id="n-tipus" list="${dlId('identificacio.tipus_element')}" autocomplete="off"><div class="ajuda">Etiqueta lliure (ex.: Masia, Camí, Pou). Es proposa a partir de l'element triat.</div><div class="camp-error" hidden></div></div>
       <div class="camp"><label for="n-codi" class="required">Codi</label><input type="text" id="n-codi" placeholder="ex.: mas_el_cortalet">
         <div class="ajuda">Minúscules, xifres i guions baixos. L'identificador serà <strong>${esc(S.parc)}/<span id="n-prev">…</span></strong></div><div class="camp-error" hidden></div></div>`,
     botons: [{ text: 'Cancel·la', accio: 'no' }, { text: 'Continua', accio: 'si', principal: true,
@@ -2109,22 +2203,362 @@ $('#btn-nou').addEventListener('click', async () => {
         const codi = $('#n-codi', f).value.trim();
         const a = err('#n-nom', $('#n-nom', f).value.trim() ? null : 'Camp obligatori.');
         const b = err('#n-tipus', $('#n-tipus', f).value.trim() ? null : 'Camp obligatori.');
+        const amb = $('#n-ambit', f).value, el = $('#n-element', f).value;
+        const d1 = err('#n-ambit', amb ? null : "Camp obligatori: classifica el bé.");
+        const d2 = err('#n-element', amb && eqElements(amb).length && !el ? "Cal triar l'element." : null);
         const c = err('#n-codi', !/^[a-z0-9_]{3,60}$/.test(codi) ? 'Només minúscules, xifres i _ (mínim 3 caràcters).' : S.perId.has(`${S.parc}/${codi}`) ? 'Aquest codi ja existeix en aquest espai.' : null);
-        return a && b && c;
+        return a && b && c && d1 && d2;
       },
-      recull: f => ({ nom: $('#n-nom', f).value.trim(), tipus: $('#n-tipus', f).value.trim(), codi: $('#n-codi', f).value.trim() }) }],
+      recull: f => ({ nom: $('#n-nom', f).value.trim(), tipus: $('#n-tipus', f).value.trim(), codi: $('#n-codi', f).value.trim(),
+        ambit: $('#n-ambit', f).value || null, element: $('#n-element', f).value || null }) }],
     enObrir: f => {
       const slug = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60);
       let tocat = false;
       $('#n-codi', f).addEventListener('input', () => { tocat = true; $('#n-prev', f).textContent = $('#n-codi', f).value || '…'; });
+      let tipusTocat = false, autoTipus = '';
+      $('#n-tipus', f).addEventListener('input', () => { tipusTocat = $('#n-tipus', f).value.trim() !== autoTipus; });
+      const proposaTipus = txt => { if (!tipusTocat || !$('#n-tipus', f).value.trim()) { autoTipus = txt; $('#n-tipus', f).value = txt; tipusTocat = false; } };
+      $('#n-ambit', f).addEventListener('change', () => {
+        const ambit = $('#n-ambit', f).value, els = eqElements(ambit), sel = $('#n-element', f);
+        sel.disabled = !els.length;
+        sel.innerHTML = els.length ? opcionsSelect(els.map(x => x.nom), null, "— Tria l'element —") : `<option value="">${ambit ? '— Aquest àmbit no té elements —' : "— Tria primer l'àmbit —"}</option>`;
+        proposaTipus(els.length ? '' : eqCurt(ambit));
+      });
+      $('#n-element', f).addEventListener('change', () => proposaTipus(eqCurt($('#n-element', f).value)));
       $('#n-nom', f).addEventListener('input', () => { if (!tocat) { $('#n-codi', f).value = slug($('#n-nom', f).value); $('#n-prev', f).textContent = $('#n-codi', f).value || '…'; } });
     },
   });
   if (r?.accio !== 'si') return;
   S.sel = null;
   $$('#llista-immobles button').forEach(b => b.classList.remove('sel'));
-  await iniciaEdicio(plantillaElement(S.parc, r.dades.codi, r.dades.nom, r.dades.tipus), true);
+  await iniciaEdicio(plantillaElement(S.parc, r.dades.codi, r.dades.nom, r.dades.tipus, { ambit: r.dades.ambit, element: r.dades.element }), true);
 });
+
+// ════════════════════════════════════════════════════════════════════
+// PUJADA MASSIVA DE BÉNS PATRIMONIALS DES D'EXCEL
+//   Plantilla: plantilles/Plantilla_pujada_massiva_bens.xlsx (full «Béns»).
+//   Es llegeix el .xlsx al navegador (zip + XML) sense cap llibreria externa.
+// ════════════════════════════════════════════════════════════════════
+const PujadaMassiva = (() => {
+  const URL_PLANTILLA = 'https://github.com/marcvila1/Programa_Patrimoni/raw/main/plantilles/Plantilla_pujada_massiva_bens.xlsx';
+  const MAX_FITXER = 10 * 1024 * 1024, MAX_DESCOMPRIMIT = 40 * 1024 * 1024, MAX_FILES = 3000;
+  const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const netCap = s => norm(String(s ?? '').replace(/\*/g, '').replace(/\(.*?\)/g, ''));
+
+  // ---------- Lector de .xlsx (zip + XML) ----------
+  async function infla(bytes) {
+    const ds = new DecompressionStream('deflate-raw');
+    const w = ds.writable.getWriter();
+    w.write(bytes).catch(() => {}); w.close().catch(() => {});
+    const r = ds.readable.getReader(), parts = [];
+    let total = 0;
+    for (;;) {
+      const { done, value } = await r.read();
+      if (done) break;
+      total += value.length;
+      if (total > MAX_DESCOMPRIMIT) { r.cancel().catch(() => {}); throw new Error('El fitxer és massa gran un cop descomprimit.'); }
+      parts.push(value);
+    }
+    const out = new Uint8Array(total);
+    let o = 0;
+    for (const p of parts) { out.set(p, o); o += p.length; }
+    return out;
+  }
+  function entradesZip(buf) {
+    const dv = new DataView(buf), u8 = new Uint8Array(buf), n8 = buf.byteLength;
+    let eocd = -1;
+    for (let i = n8 - 22; i >= Math.max(0, n8 - 22 - 65535); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw new Error('No és un fitxer Excel (.xlsx) vàlid.');
+    const n = dv.getUint16(eocd + 10, true);
+    let p = dv.getUint32(eocd + 16, true);
+    if (n > 500) throw new Error('El fitxer té massa parts per ser un Excel normal.');
+    const entrades = new Map(), dec = new TextDecoder();
+    for (let i = 0; i < n; i++) {
+      if (p + 46 > n8 || dv.getUint32(p, true) !== 0x02014b50) throw new Error('El fitxer Excel està malmès.');
+      const flags = dv.getUint16(p + 8, true), metode = dv.getUint16(p + 10, true), mida = dv.getUint32(p + 20, true);
+      const nl = dv.getUint16(p + 28, true), ne = dv.getUint16(p + 30, true), nc = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+      entrades.set(dec.decode(u8.subarray(p + 46, p + 46 + nl)), { flags, metode, mida, off });
+      p += 46 + nl + ne + nc;
+    }
+    return entrades;
+  }
+  async function textZip(buf, entrades, nom) {
+    const e = entrades.get(nom);
+    if (!e) return null;
+    if (e.flags & 1) throw new Error('El fitxer està protegit amb contrasenya.');
+    const dv = new DataView(buf);
+    if (e.off + 30 > buf.byteLength || dv.getUint32(e.off, true) !== 0x04034b50) throw new Error('El fitxer Excel està malmès.');
+    const ini = e.off + 30 + dv.getUint16(e.off + 26, true) + dv.getUint16(e.off + 28, true);
+    if (ini + e.mida > buf.byteLength) throw new Error('El fitxer Excel està malmès.');
+    const comp = new Uint8Array(buf, ini, e.mida);
+    const dades = e.metode === 0 ? comp : e.metode === 8 ? await infla(comp) : (() => { throw new Error('Format de compressió no admès.'); })();
+    return new TextDecoder('utf-8').decode(dades);
+  }
+  function xml(text) {
+    const d = new DOMParser().parseFromString(text, 'application/xml');
+    if (d.getElementsByTagName('parsererror').length) throw new Error('El fitxer Excel està malmès.');
+    return d;
+  }
+  const colIdx = ref => { const l = /^[A-Z]+/.exec(ref)?.[0] || 'A'; let n = 0; for (const c of l) n = n * 26 + c.charCodeAt(0) - 64; return n - 1; };
+  const textT = el => [...el.getElementsByTagName('t')].filter(t => t.parentNode.nodeName !== 'rPh').map(t => t.textContent).join('');
+  /** Retorna [{ nom, files: [[cel·la…]] }] amb tots els fulls del llibre. */
+  async function llegeixXlsx(buf) {
+    const z = entradesZip(buf);
+    const wb = xml(await textZip(buf, z, 'xl/workbook.xml') || (() => { throw new Error('No és un fitxer Excel (.xlsx) vàlid.'); })());
+    const rels = xml(await textZip(buf, z, 'xl/_rels/workbook.xml.rels') || '<r/>');
+    const dest = {};
+    for (const r of rels.getElementsByTagName('Relationship')) dest[r.getAttribute('Id')] = r.getAttribute('Target');
+    const sst = [];
+    const tx = await textZip(buf, z, 'xl/sharedStrings.xml');
+    if (tx) for (const si of xml(tx).getElementsByTagName('si')) sst.push(textT(si));
+    const fulls = [];
+    for (const s of wb.getElementsByTagName('sheet')) {
+      let t = dest[s.getAttribute('r:id')];
+      if (!t) continue;
+      t = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, '');
+      const text = await textZip(buf, z, t);
+      if (!text) continue;
+      const files = [];
+      for (const c of xml(text).getElementsByTagName('c')) {
+        const ref = c.getAttribute('r') || '', fila = parseInt(ref.replace(/^[A-Z]+/, ''), 10) - 1, col = colIdx(ref);
+        if (!(fila >= 0) || fila > MAX_FILES + 20 || col > 80) continue;
+        const tipus = c.getAttribute('t'), v = c.getElementsByTagName('v')[0]?.textContent;
+        let val = null;
+        if (tipus === 's') val = sst[+v] ?? null;
+        else if (tipus === 'inlineStr') val = textT(c);
+        else if (tipus === 'str') val = v ?? null;
+        else if (tipus === 'b') val = v === '1';
+        else if (tipus === 'e') val = null;
+        else if (v != null && v !== '') val = Number(v);
+        if (val === null || val === '') continue;
+        (files[fila] ||= [])[col] = val;
+      }
+      fulls.push({ nom: s.getAttribute('name') || '', files });
+    }
+    return fulls;
+  }
+
+  // ---------- Columnes de la plantilla ----------
+  const COLUMNES = [
+    ['espai', 'espai natural'], ['codi', 'codi del be'], ['nom', 'nom'], ['ambit', 'ambit'], ['element', 'element'], ['tipus', 'tipus'],
+    ['tipus_element', 'tipus d element'], ['municipi', 'municipi'], ['adreca', 'adreca'], ['cp', 'codi postal'], ['x', 'utm x'], ['y', 'utm y'],
+    ['altitud', 'altitud'], ['estat', 'estat de conservacio'], ['titular', 'titular'], ['propietari', 'propietari'], ['us', 'us principal'],
+    ['obert', 'obert al public'], ['superficie', 'superficie'], ['observacions', 'observacions'],
+  ];
+  function trobaFull(fulls) {
+    const perNom = fulls.find(f => norm(f.nom) === 'bens');
+    const candidats = perNom ? [perNom, ...fulls] : fulls;
+    for (const f of candidats) {
+      for (let i = 0; i < Math.min(f.files.length, 15); i++) {
+        const caps = (f.files[i] || []).map(netCap);
+        if (caps.includes('nom') && caps.includes('ambit')) return { full: f, capcalera: i, caps };
+      }
+    }
+    return null;
+  }
+
+  // ---------- Validació d'una fila ----------
+  const cerca = (llista, valor, text = x => x) => { const n = norm(valor); return llista.find(x => norm(text(x)) === n) ?? llista.find(x => norm(eqCurt(text(x))) === n) ?? null; };
+  const lletres = v => (typeof v === 'string' ? v.trim() : v == null ? '' : String(v).trim());
+  function nombre(v) {
+    if (typeof v === 'number') return v;
+    const t = lletres(v).replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+    return t === '' ? null : Number(t);
+  }
+  const slug = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60);
+
+  function validaFila(r, ctx) {
+    const err = [];
+    const v = k => r[k];
+    const txt = (k, max = 300) => { const t = lletres(v(k)); if (t.length > max) err.push(`«${k}» té més de ${max} caràcters.`); return t || null; };
+    // Espai natural
+    const codiEspai = lletres(v('espai')).split(/[\s–—-]/)[0].toUpperCase();
+    if (!codiEspai) err.push("Falta l'espai natural (codi).");
+    else if (!S.espais[codiEspai]) err.push(`L'espai natural «${codiEspai}» no existeix. Fes servir un dels codis de la llista desplegable.`);
+    // Nom
+    const nom = lletres(v('nom'));
+    if (!nom) err.push('Falta el nom.');
+    else if (nom.length > 200) err.push('El nom té més de 200 caràcters.');
+    // Classificació
+    let ambit = null, element = null, tipus = null;
+    const a = lletres(v('ambit'));
+    if (!a) err.push("Falta l'àmbit.");
+    else {
+      ambit = cerca(eqAmbits(), a);
+      if (!ambit) err.push(`L'àmbit «${a}» no és del catàleg.`);
+    }
+    const e = lletres(v('element')), t = lletres(v('tipus'));
+    if (ambit) {
+      const els = eqElements(ambit);
+      if (!els.length) { if (e) err.push(`L'àmbit «${ambit}» no té elements: deixa la columna «Element» buida.`); }
+      else if (!e) err.push(`Falta l'element (àmbit «${ambit}»).`);
+      else {
+        const cat = cerca(els, e, x => x.nom);
+        if (!cat) err.push(`L'element «${e}» no és de l'àmbit «${ambit}».`);
+        else {
+          element = cat.nom;
+          if (cat.manual) { if (t.length > 150) err.push('El tipus (entrada manual) té més de 150 caràcters.'); tipus = t || null; }
+          else if (t) {
+            if (!cat.tipus?.length) err.push(`L'element «${eqCurt(cat.nom)}» no té tipus: deixa la columna «Tipus» buida.`);
+            else { tipus = cerca(cat.tipus, t); if (!tipus) err.push(`El tipus «${t}» no és de l'element «${eqCurt(cat.nom)}».`); }
+          }
+        }
+      }
+    }
+    // Camps lliures i numèrics
+    const municipi = txt('municipi', 120), adreca = txt('adreca'), titular = txt('titular', 200), propietari = txt('propietari', 200), us = txt('us', 200);
+    const observacions = txt('observacions', 2000), tipusEl = txt('tipus_element', 120);
+    let cp = lletres(v('cp')) || null;
+    if (cp && /^\d{4}$/.test(cp)) cp = '0' + cp;
+    if (cp && !/^(08|17|25|43)\d{3}$/.test(cp)) err.push(`El codi postal «${cp}» no és d'un municipi de Catalunya.`);
+    const num = (k, etiqueta, min, max, enter) => {
+      const n = nombre(v(k));
+      if (n == null) return null;
+      if (!Number.isFinite(n) || (enter && !Number.isInteger(n))) { err.push(`${etiqueta}: ha de ser un nombre${enter ? ' enter' : ''}.`); return null; }
+      if (n < min || n > max) { err.push(`${etiqueta}: ha d'estar entre ${fmtNum(min)} i ${fmtNum(max)}.`); return null; }
+      return n;
+    };
+    const x = num('x', 'UTM X', 250000, 540000, true), y = num('y', 'UTM Y', 4480000, 4760000, true);
+    if ((x == null) !== (y == null) && !err.some(m => m.startsWith('UTM'))) err.push('Cal omplir la UTM X i la UTM Y, o cap de les dues.');
+    const altitud = num('altitud', 'Altitud', 0, 3200, true), superficie = num('superficie', 'Superfície', 0, 1e7, false);
+    let estat = null;
+    if (lletres(v('estat'))) {
+      estat = Object.entries(S.cat.tancats.estat_conservacio || {}).find(([k, l]) => norm(l) === norm(v('estat')) || norm(k) === norm(v('estat')))?.[0] ?? null;
+      if (!estat) err.push(`L'estat de conservació «${lletres(v('estat'))}» no és del catàleg.`);
+    }
+    let obert = null;
+    if (lletres(v('obert')) || typeof v('obert') === 'boolean') {
+      const o = norm(v('obert'));
+      if (['si', 'true', '1'].includes(o)) obert = true;
+      else if (['no', 'false', '0'].includes(o)) obert = false;
+      else err.push(`«Obert al públic» ha de ser Sí o No.`);
+    }
+    // Codi i identificador
+    let codi = lletres(v('codi'));
+    if (codi) { if (!/^[a-z0-9_]{3,60}$/.test(codi)) err.push('El codi només pot tenir minúscules, xifres i _ (mínim 3 caràcters).'); }
+    else if (nom) { codi = slug(nom); if (codi.length < 3) codi = (codi + '_bé').slice(0, 60); }
+    if (err.length) return { err };
+    let id = `${codiEspai}/${codi}`;
+    if (S.perId.has(id) || ctx.ids.has(id)) {
+      if (lletres(v('codi'))) return { err: [`Ja existeix un bé amb l'identificador ${id}.`] };
+      let n = 2;
+      while (S.perId.has(`${codiEspai}/${codi.slice(0, 56)}_${n}`) || ctx.ids.has(`${codiEspai}/${codi.slice(0, 56)}_${n}`)) n++;
+      codi = `${codi.slice(0, 56)}_${n}`; id = `${codiEspai}/${codi}`;
+    }
+    ctx.ids.add(id);
+    const el = plantillaElement(codiEspai, codi, nom, tipusEl || eqCurt(element || ambit), { ambit, element });
+    el.equipament.tipus = tipus;
+    const posa = (cami, val) => { if (val != null) set(el, cami, val); };
+    posa('localitzacio.municipi', municipi); posa('localitzacio.adreca', adreca); posa('localitzacio.cp', cp);
+    if (x != null) { el.localitzacio.utm.x = x; el.localitzacio.utm.y = y; }
+    posa('localitzacio.altitud_m', altitud); posa('construccio.estat_conservacio', estat);
+    posa('identificacio.titular', titular); posa('us_i_regim.propietari', propietari); posa('us_i_regim.us_principal', us);
+    posa('construccio.obert_public', obert); posa('construccio.superficie_m2', superficie); posa('notes.identificacio', observacions);
+    el.estat_execucio.estat = 'operatiu';
+    return { el };
+  }
+
+  // ---------- Interfície ----------
+  function triaFitxer() {
+    return new Promise(resol => {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = '.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+      inp.addEventListener('change', () => resol(inp.files[0] || null));
+      inp.addEventListener('cancel', () => resol(null));
+      inp.click();
+    });
+  }
+  async function processa(fitxer) {
+    if (fitxer.size > MAX_FITXER) throw new Error('El fitxer és massa gran (màxim 10 MB).');
+    if (!/\.xlsx$/i.test(fitxer.name)) throw new Error('Cal un fitxer Excel amb extensió .xlsx (no .xls ni .csv).');
+    if (typeof DecompressionStream !== 'function') throw new Error('Aquest navegador no pot llegir fitxers Excel. Fes servir Chrome o Edge.');
+    const trobat = trobaFull(await llegeixXlsx(await fitxer.arrayBuffer()));
+    if (!trobat) throw new Error("No s'ha trobat el full «Béns» amb les columnes «Nom» i «Àmbit». Fes servir la plantilla.");
+    const { full, capcalera, caps } = trobat;
+    const col = {};
+    for (const [k, cap] of COLUMNES) { const i = caps.indexOf(cap); if (i >= 0) col[k] = i; }
+    const files = full.files.slice(capcalera + 1);
+    if (files.length > MAX_FILES + 50) throw new Error(`El full té massa files (màxim ${MAX_FILES}).`);
+    const ctx = { ids: new Set() }, valids = [], errors = [];
+    let total = 0;
+    files.forEach((f, i) => {
+      if (!f || f.every(c => c == null || c === '')) return;
+      if (++total > MAX_FILES) return;
+      const r = {};
+      for (const k in col) r[k] = f[col[k]] ?? null;
+      const res = validaFila(r, ctx);
+      const fila = capcalera + i + 2;
+      if (res.err) errors.push({ fila, nom: lletres(r.nom) || '(sense nom)', err: res.err });
+      else valids.push({ fila, el: res.el });
+    });
+    if (total > MAX_FILES) throw new Error(`El full té més de ${MAX_FILES} files amb dades.`);
+    return { valids, errors, total };
+  }
+
+  async function obre() {
+    if (!(await potSortirEdicio())) return;
+    if (!(await comprovaOnDesar())) return;
+    if (!S.usuari && !(await demanaUsuari('Abans de fer la pujada, indica qui fa els canvis.'))) return;
+    const a = await finestra({
+      titol: '📥 Pujada massiva de béns patrimonials',
+      cos: `<p>Permet donar d'alta molts béns alhora des d'un fitxer Excel.</p>
+        <ol style="margin:6px 0 10px 20px">
+          <li><a href="${esc(URL_PLANTILLA)}" target="_blank" rel="noopener noreferrer"><strong>Descarrega la plantilla</strong></a> i omple el full «Béns»: una fila per bé.</li>
+          <li>Els camps amb * són obligatoris: espai natural, nom i àmbit (i element, si l'àmbit en té). Fes servir els desplegables.</li>
+          <li>Desa-la com a .xlsx i tria-la aquí. Abans de res es revisa i veuràs quines files tenen errors.</li>
+        </ol>
+        <p class="text-small text-muted">Només es fan altes: no es modifica cap bé existent. Els béns entren com a «Operatiu»; els altres camps es poden completar després des de la fitxa.</p>`,
+      botons: [{ text: 'Cancel·la', accio: 'no' }, { text: 'Tria el fitxer Excel…', accio: 'tria', principal: true }],
+    });
+    if (a !== 'tria') return;
+    const fitxer = await triaFitxer();
+    if (!fitxer) return;
+    let res;
+    try { res = await processa(fitxer); }
+    catch (e) { await finestra({ titol: '⚠ No s\'ha pogut llegir el fitxer', cos: `<p>${esc(e.message)}</p>`, botons: [{ text: 'Tanca', accio: 'no', principal: true }] }); return; }
+    const { valids, errors, total } = res;
+    const mostra = valids.slice(0, 8);
+    const r = await finestra({
+      titol: '📥 Revisió de la pujada', ampla: true,
+      cos: `<p><strong>${esc(fitxer.name)}</strong>: ${fmtNum(total)} ${total === 1 ? 'fila amb dades' : 'files amb dades'} · <strong style="color:var(--color-success-green)">${fmtNum(valids.length)} correctes</strong> · <strong style="color:var(--color-danger)">${fmtNum(errors.length)} amb errors</strong></p>
+        ${errors.length ? `<div class="error-box text-small"><strong>Files amb errors (no s'importaran):</strong><div class="taula-wrap" style="max-height:28vh;overflow:auto;margin-top:6px"><table class="canvis-llista"><thead><tr><th>Fila</th><th>Bé</th><th>Error</th></tr></thead><tbody>${errors.slice(0, 200).map(x => `<tr><td>${x.fila}</td><td>${esc(x.nom)}</td><td>${x.err.map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table></div>${errors.length > 200 ? `<p>… i ${errors.length - 200} més.</p>` : ''}<p style="margin-top:6px">Pots corregir el fitxer i tornar-lo a pujar, o importar només les files correctes (les altres es poden pujar després).</p></div>` : ''}
+        ${valids.length ? `<p style="margin-top:10px"><strong>Béns que es donaran d'alta${valids.length > mostra.length ? ` (primers ${mostra.length})` : ''}:</strong></p>
+        <div class="taula-wrap" style="max-height:24vh;overflow:auto"><table class="canvis-llista"><thead><tr><th>Identificador</th><th>Nom</th><th>Classificació</th></tr></thead><tbody>${mostra.map(x => `<tr><td>${esc(x.el.id)}</td><td>${esc(x.el.identificacio.nom)}</td><td>${esc(eqText(x.el))}</td></tr>`).join('')}</tbody></table></div>
+        <div class="camp" style="margin-top:10px"><label for="motiu-pujada">Motiu o observacions (opcional)</label><input type="text" id="motiu-pujada" placeholder="Ex.: inventari de camins del PN dels Ports"></div>
+        <p class="text-small">Responsable: <strong>${esc(S.usuari?.nom)}</strong> · ${Carpeta.activa() ? `es desarà a la carpeta <strong>${esc(Carpeta.nom())}</strong>` : '<strong>sense carpeta</strong>: caldrà descarregar els fitxers'}.</p>` : '<p>No hi ha cap fila correcta per importar.</p>'}`,
+      botons: [{ text: 'Cancel·la', accio: 'no' }, ...(valids.length ? [{ text: `Importa ${fmtNum(valids.length)} ${valids.length === 1 ? 'bé' : 'béns'}`, accio: 'si', principal: true, recull: f => $('#motiu-pujada', f).value.trim() }] : [])],
+    });
+    if (r?.accio !== 'si') return;
+    const moment = ara(), motiu = [`Pujada massiva des d'Excel (${fitxer.name})`, r.dades].filter(Boolean).join(' · ');
+    const nous = [], entrades = [];
+    valids.forEach(({ fila, el }, i) => {
+      el.meta.origen = { fitxer: fitxer.name, columna: `fila ${fila}` };
+      el.meta.versio = 1; el.meta.creat = moment; el.meta.creat_per = S.usuari.nom; el.meta.modificat = moment; el.meta.modificat_per = S.usuari.nom;
+      aplicaExecucio(el);
+      nous.push(el);
+      entrades.push({
+        id: 'c-' + moment.replace(/\D/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 7) + i,
+        data: moment, usuari: { nom: S.usuari.nom, unitat: S.usuari.unitat || null, font: 'pujada_excel' },
+        accio: 'alta', element: el.id, nom_element: el.identificacio.nom, unitat: el.unitat, versio: 1,
+        canvis: diferencies(plantillaElement(el.unitat, el.codi, null, null), el), motiu,
+      });
+    });
+    try {
+      if (Carpeta.activa()) { const res2 = await Carpeta.desaLot(nous, entrades); S.elements = res2.elements; S.historial = res2.historial; }
+      else { S.elements.push(...nous); S.historial.push(...entrades); S.pendents++; }
+    } catch (e) {
+      if (e.conflicte) { await finestra({ titol: '⚠ No s\'ha pogut desar', cos: `<p>${esc(e.message)}</p><p>No s'ha desat <strong>cap</strong> bé. Recarrega les dades i torna a fer la pujada.</p>`, botons: [{ text: 'Tanca', accio: 'no', principal: true }] }); await recarregaDades(); }
+      else toast('Error en desar: ' + e.message, 'error', 10000);
+      return;
+    }
+    indexa(); refrescaTot(); Carpeta.repinta();
+    const fet = `Pujada feta: ${fmtNum(nous.length)} ${nous.length === 1 ? 'bé donat' : 'béns donats'} d'alta.`;
+    toast(Carpeta.activa() ? fet : `${fet} Recorda descarregar els fitxers: encara no s'han desat en cap carpeta.`, Carpeta.activa() ? 'ok' : 'avis', Carpeta.activa() ? 5000 : 9000);
+  }
+  // Exposat per a les proves
+  return { obre, processa, llegeixXlsx, validaFila };
+})();
+$('#btn-pujada').addEventListener('click', () => PujadaMassiva.obre());
 
 // ---------- Historial / registre de canvis ----------
 function htmlEntradaHistorial(h) {
@@ -2192,6 +2626,9 @@ const Dades = (() => {
   const multi = (id, l, valors, x = {}) => ({ id, l, t: 'multi', valors, ...x });
   const FILTRES = [
     multi('unitat', 'Espai natural', unitatsDe, { etiqueta: c => nomUnitat(c), obert: true }),
+    multi('ambit', 'Àmbit', e => [e.equipament?.ambit], { obert: true }),
+    multi('element', "Element (equipament)", e => [e.equipament?.element], { etiqueta: eqCurt, cerca: true }),
+    multi('eqtipus', 'Tipus (equipament)', e => [e.equipament?.tipus], { cerca: true }),
     multi('tipus', "Tipus d'element", e => [e.identificacio?.tipus_element], { cerca: true }),
     multi('execucio', "Estat d'execució", e => [e.estat_execucio?.estat], { cat: 'estat_execucio', obert: true }),
     multi('fase', 'Fase de planificació', e => [e.estat_execucio?.fase], { cat: 'fase_planificacio' }),
@@ -2238,7 +2675,7 @@ const Dades = (() => {
   const clauV = v => (v == null || v === '' ? NUL : v);
   function textCerca(e) {
     return [e.id, e.identificacio?.nom, e.identificacio?.titol, ...(e.identificacio?.altres_noms || []), e.localitzacio?.municipi,
-      e.localitzacio?.adreca, e.identificacio?.tipus_element, e.us_i_regim?.us_principal].join(' ').toLowerCase();
+      e.localitzacio?.adreca, e.identificacio?.tipus_element, e.equipament?.ambit, e.equipament?.element, e.equipament?.tipus, e.us_i_regim?.us_principal].join(' ').toLowerCase();
   }
   function passa(e, excepte) {
     if (st.text && !textCerca(e).includes(st.text.toLowerCase())) return false;
@@ -2325,7 +2762,7 @@ const Dades = (() => {
     const sense = resultats.filter(e => e.localitzacio?.utm?.x == null).length;
     const pct = (a, b) => (b ? Math.round(100 * a / b) : 0);
     const k = [
-      ['Immobles', fmtNum(n), n === tot ? 'Tot el patrimoni' : `de ${fmtNum(tot)} (${pct(n, tot)} %)`],
+      ['Béns', fmtNum(n), n === tot ? 'Tot el patrimoni' : `de ${fmtNum(tot)} (${pct(n, tot)} %)`],
       ['Superfície total', fmtNum(Math.round(sup)) + ' m²', n ? `${fmtNum(Math.round(sup / n))} m² de mitjana` : ''],
       ['Requereixen revisió', fmtNum(resultats.filter(e => e.estat_execucio?.estat === 'requereix_revisio').length), 'Contracte no vigent, en tràmit, de paraula o motiu manual'],
       ['Vencen en 6 mesos', fmtNum(resultats.filter(e => avisVigencia(e)).length), 'Documents jurídics per renovar'],
@@ -2367,14 +2804,14 @@ const Dades = (() => {
           <p>${htmlExecucio(e.estat_execucio)} ${htmlEstat(e.construccio?.estat_conservacio)}</p><p style="margin-top:6px"><button type="button" class="btn btn-primary btn-petit" data-ves="${esc(e.id)}">Obre la fitxa</button></p></div>`)
         .addTo(capaPunts);
     });
-    $('#mapa-nota').textContent = `${fmtNum(resultats.length - sense)} immobles al mapa` + (sense ? ` · ${fmtNum(sense)} sense coordenades (no es mostren)` : '') + ' · Coordenades ETRS89 / UTM 31N.';
+    $('#mapa-nota').textContent = `${fmtNum(resultats.length - sense)} béns al mapa` + (sense ? ` · ${fmtNum(sense)} sense coordenades (no es mostren)` : '') + ' · Coordenades ETRS89 / UTM 31N.';
     if ($('#ajusta-mapa').checked && capaPunts.getLayers().length) mapa.fitBounds(capaPunts.getBounds(), { padding: [30, 30], maxZoom: 15 });
   }
   function barres(cont, files, total) {
     const max = Math.max(1, ...files.map(f => f.n));
     $(cont).innerHTML = files.map(f => `<div class="barra" title="${esc(f.text)}: ${fmtNum(f.n)} (${total ? Math.round(100 * f.n / total) : 0} %)">
         <span class="t">${f.html || esc(f.text)}</span><span class="pista"><span class="ple" style="width:${(100 * f.n / max).toFixed(1)}%;background:${f.color}"></span></span>
-        <span class="n">${fmtNum(f.n)}</span></div>`).join('') || '<p class="buit">Cap immoble.</p>';
+        <span class="n">${fmtNum(f.n)}</span></div>`).join('') || '<p class="buit">Cap bé.</p>';
   }
   function pintaDistribucions() {
     const n = resultats.length;
@@ -2382,6 +2819,10 @@ const Dades = (() => {
     resultats.forEach(e => { const k = e.construccio?.estat_conservacio || '_'; perEstat[k] = (perEstat[k] || 0) + 1; });
     barres('#dist-estat', ['bo', 'regular', 'dolent', 'parcialment_ruinos', 'ruinos', '_'].filter(k => perEstat[k]).map(k => ({
       n: perEstat[k], text: k === '_' ? 'Sense dada' : etiq('estat_conservacio', k), html: htmlEstat(k === '_' ? null : k), color: (ESTATS[k] || ESTATS._).hex })), n);
+    const perAmbit = {};
+    resultats.forEach(e => { const k = e.equipament?.ambit || '(sense classificar)'; perAmbit[k] = (perAmbit[k] || 0) + 1; });
+    barres('#dist-ambit', Object.entries(perAmbit).sort((a, b) => b[1] - a[1] || ordCa(a[0], b[0]))
+      .map(([t, k]) => ({ n: k, text: t, color: t === '(sense classificar)' ? 'var(--estat-buit)' : 'var(--color-primary-teal)' })), n);
     const perTipus = {};
     resultats.forEach(e => { const k = e.identificacio?.tipus_element || '(sense dada)'; perTipus[k] = (perTipus[k] || 0) + 1; });
     barres('#dist-tipus', Object.entries(perTipus).sort((a, b) => b[1] - a[1] || ordCa(a[0], b[0])).slice(0, 10)
@@ -2390,6 +2831,7 @@ const Dades = (() => {
   const COLS = [
     { id: 'nom', l: 'Nom', v: e => e.identificacio?.nom || '' },
     { id: 'unitat', l: 'Espai', v: e => e.unitat, html: e => `<span title="${esc(nomUnitat(e.unitat))}">${esc(unitatsDe(e).join(', '))}</span>` },
+    { id: 'ambit', l: 'Àmbit', v: e => e.equipament?.ambit || '', html: e => (e.equipament?.ambit ? `<span title="${esc(eqText(e))}">${esc(e.equipament.ambit)}</span>` : '<span class="buit">—</span>') },
     { id: 'tipus', l: 'Tipus', v: e => e.identificacio?.tipus_element || '' },
     { id: 'municipi', l: 'Municipi', v: e => e.localitzacio?.municipi || '' },
     { id: 'execucio', l: 'Execució', v: e => ({ planificacio: 0, operatiu: 1, requereix_revisio: 2, suprimit: 3 }[e.estat_execucio?.estat] ?? 9), html: e => htmlExecucio(e.estat_execucio) },
@@ -2411,7 +2853,7 @@ const Dades = (() => {
     const pag = ordenats.slice(st.pagina * MIDA_PAGINA, (st.pagina + 1) * MIDA_PAGINA);
     $('#taula-dades').innerHTML = `<thead><tr>${COLS.map(c => `<th class="ord ${c.num ? 'num' : ''}" data-ord="${c.id}" aria-sort="${st.ord.col === c.id ? (st.ord.asc ? 'ascending' : 'descending') : 'none'}">${esc(c.l)}${st.ord.col === c.id ? (st.ord.asc ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>
       <tbody>${pag.map(e => `<tr class="clic" data-ves="${esc(e.id)}" tabindex="0">${COLS.map(c => `<td class="${c.num ? 'num' : ''}">${c.html ? c.html(e) : esc(c.v(e))}</td>`).join('')}</tr>`).join('')
-      || `<tr><td colspan="${COLS.length}" class="buit" style="padding:20px">Cap immoble compleix els filtres.</td></tr>`}</tbody>`;
+      || `<tr><td colspan="${COLS.length}" class="buit" style="padding:20px">Cap bé compleix els filtres.</td></tr>`}</tbody>`;
     $('#taula-info').textContent = ordenats.length ? `${fmtNum(st.pagina * MIDA_PAGINA + 1)}–${fmtNum(st.pagina * MIDA_PAGINA + pag.length)} de ${fmtNum(ordenats.length)} · clica una fila per obrir la fitxa` : '';
     $('#paginacio').innerHTML = pagines > 1 ? `<button type="button" class="btn btn-secondary btn-petit" data-pag="${st.pagina - 1}" ${st.pagina === 0 ? 'disabled' : ''}>← Anterior</button>
       <span class="text-small">Pàgina ${st.pagina + 1} de ${pagines}</span>
@@ -2428,7 +2870,7 @@ const Dades = (() => {
         (e.meta?.pendents || []).map(p => defDe(p.camp)?.l || p.camp).join(', '), e.meta?.modificat || '', e.meta?.modificat_per || '', e.meta?.versio ?? ''];
     });
     descarrega(`patrimoni_dgpamn_${new Date().toISOString().slice(0, 10)}.csv`, aCSV([capcal, ...files]), 'text/csv;charset=utf-8');
-    toast(`S'han exportat ${fmtNum(files.length)} immobles.`);
+    toast(`S'han exportat ${fmtNum(files.length)} béns.`);
   }
 
   // ---------- Esdeveniments ----------
@@ -4550,7 +4992,7 @@ function refrescaTot() {
   if (!$('#vista-registre').hidden) mostraRegistre();
   else triaParc(S.parc, { mantenirSeleccio: true });
   Dades.refresca();
-  $('#peu-info').textContent = `Versió ${CONFIG.VERSIO} · ${fmtNum(S.elements.length)} immobles · dades ${S.font === 'carpeta' ? 'de la carpeta de treball' : 'del GitHub'} · coordenades ${S.meta?.sistema_coordenades?.utm || 'ETRS89 / UTM 31N'}`;
+  $('#peu-info').textContent = `Versió ${CONFIG.VERSIO} · ${fmtNum(S.elements.length)} béns · dades ${S.font === 'carpeta' ? 'de la carpeta de treball' : 'del GitHub'} · coordenades ${S.meta?.sistema_coordenades?.utm || 'ETRS89 / UTM 31N'}`;
 }
 (async function inicia() {
   carregaUsuari();

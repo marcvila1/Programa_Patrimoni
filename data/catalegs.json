@@ -446,5 +446,327 @@
       "Subcontractat o extern autoritzat",
       "Usuaris autoritzats"
     ]
-  }
+  },
+  "equipaments": [
+    {
+      "ambit": "Accessos",
+      "elements": [
+        {
+          "nom": "Camí asfaltat"
+        },
+        {
+          "nom": "Cadenats i portalleres"
+        },
+        {
+          "nom": "Senders"
+        },
+        {
+          "nom": "Camí de terra"
+        }
+      ]
+    },
+    {
+      "ambit": "Altres",
+      "elements": [
+        {
+          "nom": "Altres",
+          "manual": true
+        }
+      ]
+    },
+    {
+      "ambit": "Deixalles",
+      "elements": [
+        {
+          "nom": "Plantació de marihuana"
+        },
+        {
+          "nom": "Gestió de deixalles i runes"
+        }
+      ]
+    },
+    {
+      "ambit": "Element interès cultural",
+      "elements": [
+        {
+          "nom": "Far"
+        },
+        {
+          "nom": "Ermita"
+        },
+        {
+          "nom": "Altre element interès cultural"
+        },
+        {
+          "nom": "Font interès cultural"
+        }
+      ]
+    },
+    {
+      "ambit": "Equipament",
+      "elements": [
+        {
+          "nom": "Centre de recepció de visitants"
+        },
+        {
+          "nom": "Centre d'educació ambiental (ecomuseu, aula de natura, centre interpretació, museu)",
+          "tipus": [
+            "Sala d'exposicions",
+            "Sala cultural",
+            "Camp d'aprenentatge",
+            "Aula de natura",
+            "Ecomuseu",
+            "Centre d'interpretació",
+            "Centre de documentació",
+            "Museu",
+            "Jardí botànic"
+          ]
+        },
+        {
+          "nom": "Centres de fauna i flora (viver, centre de reproducció, estació biològica)",
+          "tipus": [
+            "Centre de fauna",
+            "Centre de flora",
+            "Centre de reproducció",
+            "Viver",
+            "Estació biològica",
+            "Centre piscícola"
+          ]
+        },
+        {
+          "nom": "Comptador de vehicles o persones"
+        },
+        {
+          "nom": "Control d'accés"
+        },
+        {
+          "nom": "Casa forestal"
+        },
+        {
+          "nom": "Magatzem"
+        },
+        {
+          "nom": "Itineraris"
+        },
+        {
+          "nom": "Edificació (barraca, mas, caseta, borda, etc)",
+          "tipus": [
+            "Caseta",
+            "Barraca",
+            "Bunquer",
+            "Cabana",
+            "Casa",
+            "Corral",
+            "Mas",
+            "Xalet",
+            "Residència"
+          ]
+        },
+        {
+          "nom": "Oficina de turisme"
+        },
+        {
+          "nom": "Punt d'informació"
+        },
+        {
+          "nom": "Seu de l'ENPE"
+        },
+        {
+          "nom": "Àrea de lleure"
+        },
+        {
+          "nom": "Font equipament"
+        },
+        {
+          "nom": "Aparcament"
+        },
+        {
+          "nom": "Allotjament (refugi, alberg, campament, casa de colònies)",
+          "tipus": [
+            "Refugi recerca",
+            "Refugi lliure",
+            "Refugi treballadors",
+            "Casa de colònies",
+            "Alberg",
+            "Refugi guardat"
+          ]
+        },
+        {
+          "nom": "Estació meteorològica"
+        },
+        {
+          "nom": "Mirador"
+        },
+        {
+          "nom": "Àrea d'acampada"
+        },
+        {
+          "nom": "Àrea interpretativa"
+        },
+        {
+          "nom": "Punt de guaita (torre de guaita, aguait, observatori)",
+          "tipus": [
+            "Observatori",
+            "Torre de guaita",
+            "Vista",
+            "Aguait"
+          ]
+        }
+      ]
+    },
+    {
+      "ambit": "Estudis i seguiment",
+      "elements": [
+        {
+          "nom": "Cens"
+        },
+        {
+          "nom": "Seguiment i suport"
+        },
+        {
+          "nom": "Inventari"
+        }
+      ]
+    },
+    {
+      "ambit": "Formació",
+      "elements": []
+    },
+    {
+      "ambit": "Informació",
+      "elements": [
+        {
+          "nom": "Informació"
+        },
+        {
+          "nom": "Fulletons"
+        }
+      ]
+    },
+    {
+      "ambit": "Infraestructura prevenció i extinció incendis",
+      "elements": [
+        {
+          "nom": "Bassa incendis"
+        },
+        {
+          "nom": "Franja"
+        },
+        {
+          "nom": "Pista"
+        }
+      ]
+    },
+    {
+      "ambit": "Infraestructura hídrica",
+      "elements": [
+        {
+          "nom": "Pous"
+        },
+        {
+          "nom": "Bassa"
+        },
+        {
+          "nom": "Sistemes de bombeig"
+        },
+        {
+          "nom": "Canals i sèquies"
+        },
+        {
+          "nom": "Regs"
+        },
+        {
+          "nom": "Malecons"
+        },
+        {
+          "nom": "Font"
+        },
+        {
+          "nom": "Comportes"
+        }
+      ]
+    },
+    {
+      "ambit": "Infraestructura ramadera",
+      "elements": [
+        {
+          "nom": "Bassa ramadera"
+        },
+        {
+          "nom": "Pas canadenc"
+        },
+        {
+          "nom": "Tanca ramadera"
+        },
+        {
+          "nom": "Portera"
+        },
+        {
+          "nom": "Abeurador"
+        }
+      ]
+    },
+    {
+      "ambit": "Maquinaria i vehicles",
+      "elements": []
+    },
+    {
+      "ambit": "Millora hàbitats, fauna i flora",
+      "elements": [
+        {
+          "nom": "Flora"
+        },
+        {
+          "nom": "Fauna"
+        },
+        {
+          "nom": "Hàbitat"
+        },
+        {
+          "nom": "Arbre monumental"
+        },
+        {
+          "nom": "Tanca protecció"
+        }
+      ]
+    },
+    {
+      "ambit": "Reunió",
+      "elements": []
+    },
+    {
+      "ambit": "Senyalització",
+      "elements": [
+        {
+          "nom": "Direccional"
+        },
+        {
+          "nom": "Faristol"
+        },
+        {
+          "nom": "Pivot"
+        },
+        {
+          "nom": "Informació (Pautes, cartellera...)"
+        },
+        {
+          "nom": "Altres"
+        }
+      ]
+    },
+    {
+      "ambit": "Ús públic",
+      "elements": [
+        {
+          "nom": "Fires"
+        },
+        {
+          "nom": "Actes del Parc"
+        },
+        {
+          "nom": "Activitats d'Educació Ambiental"
+        }
+      ]
+    }
+  ]
 }

@@ -24,7 +24,7 @@ Té tres mòduls: Gestió del Patrimoni, Gestió de Dades i Gestió de brigades.
 ### 2.1. Consulta
 
 - Es tria l'**espai natural** al desplegable o clicant-ne la targeta. Els noms són els oficials de les unitats promotores.
-- Surt la **llista d'immobles** de l'espai, amb un cercador per nom, codi o municipi i un filtre per tipus d'element.
+- Surt la **llista de béns patrimonials** de l'espai, amb un cercador per nom, codi o municipi i filtres per àmbit i per tipus d'element. Hi surten tant els béns arquitectònics com els que no ho són (camins, infraestructures, senyalització, deixalles…).
   - Cada immoble mostra l'estat de conservació, sempre amb icona i text.
   - Una marca indica si té **dades pendents** o si és **compartit** amb un altre espai. Per exemple, la Casa dels Parcs dels Pirineus surt a PNAP i a PNCM.
 - En clicar un immoble s'obre la **fitxa completa**, amb tots els camps en blocs plegables:
@@ -93,10 +93,10 @@ En la càrrega inicial, tots els immobles inventariats són operatius o requerei
 
 **Tipus d'element.** A més dels tipus que surten a les fitxes, es poden triar: Cartell, Mobiliari exterior, Boia, Comptador de persones, Barana i Altres.
 
-### 2.4. Alta d'immobles
+### 2.4. Alta de béns patrimonials
 
-El botó **＋ Nou immoble** crea un immoble a l'espai seleccionat:
-- Es demanen el nom, el tipus i el codi. El codi es proposa a partir del nom.
+El botó **＋ Nou bé patrimonial** crea un bé (arquitectònic o no) a l'espai seleccionat:
+- Es demanen el nom, l'**àmbit** i l'**element** de la classificació d'equipaments (apartat 2.6), el tipus d'element (etiqueta lliure, que es proposa a partir de l'element triat) i el codi. El codi es proposa a partir del nom.
 - L'identificador serà `UNITAT/codi`, per exemple `RMM/caseta_nova`.
 - Després s'obre la fitxa en edició. Per situar l'immoble, clica el mapa o arrossega'n el punt: les coordenades UTM X i Y s'omplen soles. Cal triar l'estat d'execució (normalment *Planificació* amb la fase corresponent).
 
@@ -109,12 +109,52 @@ El botó **Registre de canvis** mostra totes les modificacions:
 
 ---
 
+### 2.6. Classificació d'equipaments (àmbit › element › tipus)
+
+Cada bé té el camp **Equipament** (`equipament{ambit, element, tipus}` a `elements.json`), que el classifica en tres nivells. El catàleg surt de la classificació del document `cat.pdf` i és a `data/catalegs.json` (clau `equipaments`): 16 àmbits i 66 elements.
+
+| Àmbit | Exemples d'elements |
+|---|---|
+| Accessos | Camí asfaltat, Cadenats i portalleres, Senders, Camí de terra |
+| Altres | Altres (el tipus és de **text lliure**, «entrada manual») |
+| **Deixalles** (nou) | Plantació de marihuana, Gestió de deixalles i runes |
+| Element interès cultural | Far, Ermita, Font interès cultural… |
+| Equipament | Aparcament, Mirador, Edificació (caseta, barraca, mas…), Allotjament (refugi…), Punt de guaita… |
+| Estudis i seguiment · Informació · Ús públic | Cens, Inventari, Fulletons, Fires, Actes del Parc… |
+| Infraestructura de prevenció i extinció d'incendis · hídrica · ramadera | Bassa d'incendis, Pous, Pas canadenc, Abeurador… |
+| Millora d'hàbitats, fauna i flora · Senyalització | Arbre monumental, Direccional, Faristol… |
+| Formació · Maquinaria i vehicles · Reunió | (sense elements) |
+
+- **Nou àmbit «Deixalles».** Agrupa les dues files que al document original eren dins d'«Altres» i anaven marcades en vermell. A «Altres» només queda l'entrada manual.
+- **Valors ratllats al document.** No s'han incorporat: *casa forestal*, *casetó* i *magatzem* com a tipus d'«Edificació» (ja existeixen com a elements d'«Equipament»), ni *mirador* dins de «Punt de guaita».
+- **Edició.** Són tres desplegables en cascada: en canviar l'àmbit es refà la llista d'elements, i en canviar l'element, la de tipus. Els àmbits sense elements (Formació, Reunió, Maquinaria i vehicles) no demanen res més. A l'alta, l'àmbit és obligatori.
+- **Consulta.** La llista de béns es pot filtrar per àmbit (amb l'opció «Sense classificar»). A Gestió de Dades hi ha els filtres Àmbit, Element i Tipus, la columna Àmbit a la taula i el gràfic «Per àmbit». L'exportació a CSV inclou els tres camps.
+- **Béns ja inventariats.** Tots tenen el camp. Per als tipus d'element que no admeten dubte (aparcaments, miradors, observatoris, masies, cases forestals, museus, pous…) s'ha posat una **proposta inicial** (284 béns); la resta (106) queden «Sense classificar» perquè la persona responsable els classifiqui. La proposta es pot corregir com qualsevol altre camp i és a `PROPOSTA_INICIAL` de `scripts/afegeix_equipaments.py`.
+- **Canviar el catàleg.** N'hi ha prou amb editar la clau `equipaments` de `catalegs.json` (i tornar a generar la plantilla Excel, apartat 2.7). Si el fitxer no la porta, el programa fa servir una còpia integrada a `index.html`.
+
+### 2.7. Pujada massiva des d'Excel
+
+El botó **📥 Pujada massiva (Excel)** dona d'alta molts béns d'un cop.
+
+1. Descarrega la plantilla `plantilles/Plantilla_pujada_massiva_bens.xlsx` (l'enllaç és a la mateixa finestra del programa).
+2. Omple el full **Béns**, una fila per bé. Obligatoris: espai natural (codi), nom i àmbit (i element si l'àmbit en té). L'**Element** i el **Tipus** són desplegables que depenen de l'àmbit i de l'element. Altres columnes opcionals: codi del bé, tipus d'element, municipi, adreça, CP, UTM X i Y, altitud, estat de conservació, titular, propietari, ús principal, obert al públic, superfície i observacions. El full **Classificació** és la taula de consulta de tot el catàleg.
+3. Desa-la com a `.xlsx` i tria-la al programa. **Abans de desar res es revisa tot el fitxer** i es mostra el recompte de files correctes i amb errors, amb el número de fila i el motiu de cada error (espai o àmbit inexistent, element que no és de l'àmbit, UTM incompleta o fora de Catalunya, CP no català, identificador repetit…).
+4. Es poden importar només les files correctes; les altres es corregeixen i es tornen a pujar.
+
+Característiques:
+- **Només altes.** Si l'identificador (`ESPAI/codi`) ja existeix, la fila es rebutja: mai se sobreescriu un bé. Si no s'indica el codi, es genera del nom i, si es repeteix dins el fitxer, s'hi afegeix `_2`, `_3`…
+- **Estat inicial «Operatiu».** La resta de dades (règim jurídic, zones, fotografies…) es completa després a la fitxa.
+- **Tot o res en el desament.** Si algú ha donat d'alta un dels identificadors mentre es preparava la pujada, no es desa cap bé. Es fa una còpia de seguretat de `elements.json` abans d'escriure-hi (a `copies/`).
+- **Registre de canvis.** Cada bé hi queda com a alta, amb la persona responsable i el motiu «Pujada massiva des d'Excel (nom del fitxer)». A `meta.origen` es guarda el fitxer i la fila.
+- **Límits.** Fitxers `.xlsx` de fins a 10 MB i 3.000 files per pujada. El fitxer es llegeix al navegador, sense instal·lar res ni enviar-lo enlloc.
+- Cal Chrome o Edge (la lectura utilitza `DecompressionStream`). La plantilla es regenera amb `python3 scripts/genera_plantilla_excel.py`.
+
 ## 3. Mòdul 2. Gestió de Dades
 
 Permet analitzar tot el conjunt de dades:
 
 - **Filtres** per qualsevol camp rellevant:
-  - Llistes: espai natural, estat d'execució, fase de planificació, motiu de revisió, tipus d'element, estat de conservació, municipi, tipus de propietat, titular, tipus de finca, ús principal, règim jurídic, estat del document jurídic, tipus d'accés, sanejament i presència de personal.
+  - Llistes: espai natural, àmbit, element i tipus d'equipament, estat d'execució, fase de planificació, motiu de revisió, tipus d'element, estat de conservació, municipi, tipus de propietat, titular, tipus de finca, ús principal, règim jurídic, estat del document jurídic, tipus d'accés, sanejament i presència de personal.
   - Característiques Sí / No / Sense dada: protecció patrimonial, obert al públic, accés adaptat, serveis, deficiències, riscos, reformes programades, coordenades i dades pendents.
   - Rangs numèrics: superfície, altitud, any de construcció i persones per any.
   - Una cerca lliure.
@@ -415,7 +455,7 @@ Cada desament afegeix una entrada a `historial_canvis.json`:
 |---|---|
 | `data/elements.json` | 390 immobles. Identificador `UNITAT/codi` (p. ex. `PNAE/mas_el_cortalet`) |
 | `data/espais.json` | Dades pròpies del patrimoni per unitat (tipus d'espai, nom a l'Excel, nombre d'immobles) |
-| `data/catalegs.json` | Catàlegs tancats (codi → etiqueta) i llistes obertes |
+| `data/catalegs.json` | Catàlegs tancats (codi → etiqueta), llistes obertes i la classificació d'equipaments (`equipaments`) |
 | `data/documents.json` | PDF referenciats, amb el camp `url` pendent d'omplir |
 | `data/metadata.json` | Fonts, **sistema de coordenades (ETRS89 / UTM 31N, EPSG:25831)**, recomptes i pendents |
 | `data/historial_canvis.json` | Registre de canvis |
@@ -429,6 +469,7 @@ Cada desament afegeix una entrada a `historial_canvis.json`:
 
 ```bash
 python3 scripts/convert.py <carpeta amb els xlsx> data
+python3 scripts/afegeix_equipaments.py data      # afegeix el camp «equipament» i el catàleg
 ```
 
 > ⚠ **Important:** la conversió és només per a la **càrrega inicial**. Un cop s'ha començat a editar amb el programa, la font de veritat són els JSON. Tornar a executar `convert.py` **sobreescriuria els canvis fets**.

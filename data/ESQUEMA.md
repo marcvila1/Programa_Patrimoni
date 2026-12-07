@@ -33,6 +33,8 @@ id, codi, unitat, unitats[]
 identificacio   nom, titol, altres_noms[], tipus_element, destinacio_principal,
                 tipus_propietat, titular, referencia_cadastral, referencia_cadastral_nota,
                 finca_registral, tipus_finca, proteccio_patrimoni
+equipament      ambit, element, tipus   (classificació àmbit › element › tipus; catàleg a catalegs.json › equipaments;
+                                         el tipus és de text lliure quan l'element és «Altres»; tots tres poden ser null)
 localitzacio    adreca, cp, municipi, localitzacio_cadastre{text, poligon, parcela},
                 tipus_acces, acces_adaptat, utm{x, y, text_original}, altitud_m
 construccio     any_construccio{valor, text, precisio}, reformes{estat, anys[], descripcio},
